@@ -7,7 +7,7 @@
  */
 window.TECHVERSE_AUTH = {
   maxUses: 5,
-  showBypass: false, // Set to false before publishing to participants
+  showBypass: true, // Set to false before publishing to participants
   apiUrl: '',       // Optional Google Apps Script Web App URL for global 3-use tracking
   codes: [
   "TH7AVL",
