@@ -1,0 +1,2923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TECHVERSE '26 | Sathaye College, Mumbai</title>
+<meta name="description" content="TECHVERSE '26, the annual intercollegiate IT fest at Sathaye College, Mumbai. Nine events on December 18, the Innovation Expo on December 19, 10:00 AM to 4:00 PM at the 1st Floor Foyer. Free entry.">
+<meta name="theme-color" content="#030515">
+<meta property="og:title" content="TECHVERSE '26 | Sathaye College">
+<meta property="og:description" content="December 18-19, 2026. 1st Floor Foyer, Sathaye College, Vile Parle (E), Mumbai. Nine events and an Innovation Expo. Free entry.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23030515'/%3E%3Cpath d='M5 7h22v6h-8v13h-6V13H5z' fill='%23F3F701'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Knewave&family=Saira+Condensed:wght@600;700;800&family=Saira+Semi+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   1. TOKENS (sampled from the official poster) + BASE
+   ========================================================= */
+:root{
+  --void:#030515; --panel:#080B1F; --panel-2:#0D1129;
+  --line:#1F1A4A; --line-2:#4A2A8C;
+  --ink:#F1F5FF; --dim:#9AA3C7;
+  --cyan:#36D4F4; --lime:#F3F701; --green:#5AD10C;
+  --purple:#9A22D8; --magenta:#D21FE8; --red:#FF3B4E;
+  --accent:var(--cyan);
+  --display:'Saira Condensed','Arial Narrow',Impact,sans-serif;
+  --body:'Saira Semi Condensed','Arial Narrow',system-ui,sans-serif;
+  --script:'Knewave','Segoe Script','Brush Script MT',cursive;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --gut:clamp(16px,4vw,48px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--void);scroll-behavior:smooth;scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
+body{color:var(--ink);font:400 17px/1.55 var(--body);overflow-x:hidden}
+button,input{font:inherit;color:inherit;border-radius:0}
+a{color:inherit}
+ol,ul{list-style:none}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--lime);color:var(--void)}
+html.locked,html.locked body{overflow:hidden;height:100%}
+html.locked #site{visibility:hidden}
+html.locked.opening #site{visibility:visible}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;
+  font:700 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;
+  border:1px solid var(--line-2);background:transparent;cursor:pointer;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+  transition:background-color .15s,color .15s,border-color .15s;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.solid{background:var(--lime);border-color:var(--lime);color:#06051A}
+.btn.solid:hover{background:var(--cyan);border-color:var(--cyan);color:#06051A}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* chamfered neon frame, the poster's capsule outline */
+.glow{filter:drop-shadow(0 0 9px rgba(154,34,216,.55))}
+.glow.cy{filter:drop-shadow(0 0 10px rgba(54,212,244,.5))}
+.frame{
+  --c:20px;--fc:var(--purple);--bw:2px;position:relative;display:block;padding:var(--bw);background:var(--fc);
+  clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c));
+}
+.frame-in{
+  position:relative;background:var(--panel);height:100%;
+  clip-path:polygon(calc(var(--c) - 1.2px) 0,calc(100% - var(--c) + 1.2px) 0,100% calc(var(--c) - 1.2px),100% calc(100% - var(--c) + 1.2px),calc(100% - var(--c) + 1.2px) 100%,calc(var(--c) - 1.2px) 100%,0 calc(100% - var(--c) + 1.2px),0 calc(var(--c) - 1.2px));
+}
+.frame.shine{background:linear-gradient(100deg,var(--purple) 0 42%,rgba(255,255,255,.95) 50%,var(--purple) 58% 100%);background-size:260% 100%;animation:shine 6s linear infinite}
+@keyframes shine{from{background-position:130% 0}to{background-position:-130% 0}}
+.script{font:400 clamp(34px,4.6vw,60px)/1.05 var(--script);color:var(--cyan);text-shadow:0 0 18px rgba(54,212,244,.5)}
+
+/* =========================================================
+   2. ACCESS GATE
+   ========================================================= */
+.gate{position:fixed;inset:0;z-index:100;overflow:hidden;height:100vh;height:100dvh}
+html:not(.js) .gate{display:none}
+.gate-view{
+  --accent:var(--cyan);
+  position:absolute;inset:0;background:var(--void);overflow:hidden;
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+}
+.gate-view.err{--accent:var(--red)}
+.gate-view.ok{--accent:var(--green)}
+.gate-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gate-bar,.gate-center,.gate-foot{position:relative}
+.gate-bar,.gate-foot{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px var(--gut);
+  font:500 11px/1.5 var(--mono);color:var(--dim);background:rgba(3,5,21,.88);
+}
+.gate-bar{border-bottom:1px solid var(--line)}
+.gate-foot{border-top:1px solid var(--line)}
+.gate-bar-right{display:flex;align-items:center;gap:14px;white-space:nowrap}
+.link-btn{background:none;border:0;color:var(--dim);font:500 11px/1 var(--mono);cursor:pointer;padding:8px 0;white-space:nowrap}
+.link-btn:hover{color:var(--accent)}
+.gate-center{display:grid;place-items:center;padding:clamp(12px,2.4vw,28px) var(--gut);min-height:0}
+.gate-stage{
+  width:min(1140px,100%);display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);
+  align-items:center;gap:clamp(20px,4vw,64px);
+}
+.module{
+  position:relative;width:100%;background:rgba(8,11,31,.92);border:1px solid var(--line-2);
+  padding:clamp(20px,4vw,34px);transition:border-color .12s,box-shadow .12s;z-index:2;
+}
+/* Floating & rotating 3D WebGL VR centerpiece on the login gate */
+.vr-showcase{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:clamp(300px,46vh,460px);user-select:none;
+}
+.vr-aura{
+  position:absolute;width:clamp(260px,34vw,440px);aspect-ratio:1;pointer-events:none;
+  background:radial-gradient(circle,rgba(54,212,244,.22) 0%,rgba(54,212,244,.06) 44%,transparent 70%);
+  filter:blur(12px);animation:vr-aura-pulse 4.8s ease-in-out infinite;
+  transition:background .25s,opacity .2s,transform .2s;
+}
+.gate-view.err .vr-aura{background:radial-gradient(circle,rgba(255,59,78,.28) 0%,rgba(255,59,78,.08) 44%,transparent 70%)}
+.gate-view.ok .vr-aura{background:radial-gradient(circle,rgba(90,209,12,.30) 0%,rgba(243,247,1,.10) 44%,transparent 70%)}
+.vr-showcase.pulse .vr-aura{transform:scale(1.12);opacity:1}
+.vr-stage-box{
+  position:relative;z-index:2;width:clamp(260px,38vw,480px);height:clamp(220px,34vh,380px);
+  cursor:grab;touch-action:none;
+}
+.vr-stage-box.dragging{cursor:grabbing}
+.vr-3d-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vr-shadow{
+  width:clamp(150px,19vw,250px);height:20px;margin-top:4px;
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(54,212,244,.28) 0%,rgba(3,5,21,.6) 55%,transparent 75%);
+  animation:vr-shadow 4.8s ease-in-out infinite;
+}
+.gate-view.err .vr-shadow{background:radial-gradient(ellipse at center,rgba(255,59,78,.32) 0%,transparent 75%)}
+.gate-view.ok .vr-shadow{background:radial-gradient(ellipse at center,rgba(90,209,12,.34) 0%,transparent 75%)}
+.vr-caption{
+  margin-top:12px;width:min(390px,100%);border-top:1px solid var(--line);padding-top:10px;
+  font:500 11px/1.6 var(--mono);color:var(--dim);
+}
+.vr-caption-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:4px}
+.vr-caption-top b{color:var(--accent);font-weight:700}
+.vr-caption p{font-size:11px;color:var(--dim)}
+@keyframes vr-shadow{
+  0%,100%{transform:scale(.82);opacity:.48}
+  50%{transform:scale(1.06);opacity:.88}
+}
+@keyframes vr-aura-pulse{
+  0%,100%{opacity:.72;transform:scale(.95)}
+  50%{opacity:1;transform:scale(1.05)}
+}
+.module.flash{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 22px rgba(54,212,244,.25)}
+.screw{position:absolute;width:9px;height:9px;color:var(--line-2)}
+.screw.tl{top:7px;left:7px}.screw.tr{top:7px;right:7px}.screw.bl{bottom:7px;left:7px}.screw.br{bottom:7px;right:7px}
+.module-head{display:flex;justify-content:space-between;align-items:center;font:500 11px var(--mono);color:var(--dim);margin-bottom:18px}
+.leds{display:flex;gap:5px}
+.leds i{width:8px;height:8px;background:var(--line-2)}
+.leds i:first-child{background:var(--accent);animation:blink 1.2s steps(1) infinite}
+.gate-view.ok .leds i{background:var(--accent);animation:none}
+.module-title{font:800 clamp(38px,10vw,60px)/.95 var(--display);text-transform:uppercase}
+.module-title span{color:var(--accent)}
+.module-sub{font:400 12px/1.6 var(--mono);color:var(--dim);margin:10px 0 18px}
+.code{position:relative}
+.cells{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(5px,1.6vw,9px)}
+.cell{
+  position:relative;height:clamp(52px,15vw,70px);display:grid;place-items:center;
+  border:1px solid var(--line-2);background:var(--void);font:700 clamp(22px,6.5vw,30px) var(--mono);
+}
+.cell.filled{border-color:var(--accent);color:var(--accent)}
+.cell.cur::after{content:'';position:absolute;left:22%;right:22%;bottom:10px;height:2px;background:var(--accent);animation:blink 1s steps(1) infinite}
+.code:focus-within .cell.cur{box-shadow:inset 0 0 0 1px var(--accent);border-color:var(--accent)}
+.code-input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:text;border:0}
+.auth{width:100%;margin-top:14px}
+.log{margin-top:14px;min-height:58px;font:500 12px/1.6 var(--mono);color:var(--dim);border-top:1px solid var(--line);padding-top:10px;overflow-wrap:anywhere}
+.log p:last-child{color:var(--accent)}
+.progress{height:3px;background:var(--line);margin-top:6px}
+.progress i{display:block;height:100%;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.gate-view.ok .progress i{transform:scaleX(1);transition:transform 1.2s linear}
+.gate-view.err .module{animation:strobe .6s steps(1)}
+@keyframes strobe{0%,40%,80%{border-color:var(--red);box-shadow:0 0 0 2px var(--red),inset 0 0 40px rgba(255,59,78,.25)}20%,60%{border-color:var(--line-2);box-shadow:none}100%{border-color:var(--red)}}
+@keyframes blink{50%{opacity:.15}}
+
+.door{position:absolute;left:0;right:0;height:50%;overflow:hidden;will-change:transform;transition:transform .95s cubic-bezier(.76,0,.2,1);pointer-events:none}
+.door-top{top:0}.door-bot{bottom:0}
+.door .gate-view{height:200%;bottom:auto}
+.door-bot .gate-view{top:-100%}
+.door::after{content:'';position:absolute;left:0;right:0;height:12px;background:repeating-linear-gradient(135deg,var(--lime) 0 9px,var(--void) 9px 18px)}
+.door-top::after{bottom:0;border-top:2px solid var(--lime)}
+.door-bot::after{top:0;border-bottom:2px solid var(--lime)}
+@media (max-width:900px){
+  .gate-stage{grid-template-columns:minmax(0,520px);justify-content:center;gap:10px}
+  .vr-showcase{order:-1;min-height:170px}
+  .vr-aura{width:210px}
+  .vr-stage-box{width:min(320px,84vw);height:165px}
+  .vr-shadow{width:130px;height:12px;margin-top:0}
+  .vr-caption{display:none}
+}
+@media (max-height:680px){
+  .gate-bar,.gate-foot{padding-top:6px;padding-bottom:6px}
+  .module{padding:16px 20px}
+  .module-head{margin-bottom:8px}
+  .module-sub{margin:6px 0 10px}
+  .cell{height:48px}
+  .auth{min-height:40px;margin-top:10px}
+  .log{margin-top:8px;min-height:44px;padding-top:6px}
+  .vr-showcase{min-height:150px}
+  .vr-stage-box{height:160px}
+  .vr-caption{margin-top:6px}
+}
+@media (max-width:700px){.gate-bar-id{max-width:62%}}
+
+/* =========================================================
+   3. SITE SHELL
+   ========================================================= */
+.topbar{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:10px var(--gut);border-bottom:1px solid var(--line-2);background:rgba(3,5,21,.95);
+}
+.brand{display:flex;align-items:center;gap:10px;font:700 13px var(--mono);text-decoration:none;white-space:nowrap}
+.brand svg{width:22px;height:22px}
+.topnav{display:flex;gap:28px;font:500 12px var(--mono);text-transform:uppercase}
+.topnav a{text-decoration:none;color:var(--dim)}
+.topnav a:hover{color:var(--cyan)}
+.topbar .btn{min-height:36px;padding:0 16px;font-size:11px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--gut)}
+section{scroll-margin-top:60px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px 32px;padding:clamp(72px,10vw,128px) 0 28px}
+h2{font:800 clamp(44px,7.4vw,104px)/.92 var(--display);text-transform:uppercase;overflow-wrap:break-word}
+.sec-head p{max-width:44ch;color:var(--dim)}
+.rule{position:relative;height:1px;background:var(--line-2);overflow:hidden;margin:0 var(--gut)}
+.rule i{position:absolute;top:0;left:0;height:1px;width:22%;background:linear-gradient(90deg,transparent,var(--magenta),transparent);animation:ruleRun 5s linear infinite}
+@keyframes ruleRun{from{transform:translateX(-100%)}to{transform:translateX(460%)}}
+
+/* =========================================================
+   4. HERO
+   ========================================================= */
+.hero{
+  position:relative;border-bottom:1px solid var(--line-2);overflow:hidden;padding-bottom:clamp(90px,12vw,170px);
+  background:radial-gradient(90% 55% at 50% 100%,rgba(154,34,216,.30),transparent 70%),var(--void);
+}
+.hero-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.circuit{position:absolute;top:110px;width:150px;height:760px;fill:none;stroke:var(--purple);stroke-width:1.6;opacity:.75;pointer-events:none}
+.circuit-l{left:0}
+.circuit-r{right:0;transform:scaleX(-1)}
+.circuit .pulse{stroke:var(--cyan);stroke-width:2.6;stroke-dasharray:46 954;animation:pulse 5.5s linear infinite}
+.circuit .pulse:nth-of-type(2){animation-duration:7s;animation-delay:-2s;stroke:var(--magenta)}
+.circuit .pulse:nth-of-type(3){animation-duration:4.5s;animation-delay:-1s;stroke:var(--lime)}
+.circuit rect{fill:var(--void);stroke:var(--magenta)}
+@keyframes pulse{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+.hero .wrap{position:relative;z-index:2;padding-top:clamp(28px,5vw,56px)}
+.hero-pre{font:500 12px/1.7 var(--mono);color:var(--dim);border-left:2px solid var(--magenta);padding-left:12px;max-width:96ch}
+.hero .script{margin:22px 0 4px;transform:rotate(-3deg);transform-origin:left bottom;display:inline-block}
+.flick{animation:flick 7s steps(1) infinite}
+@keyframes flick{0%,18%,20%,58%,60%,100%{opacity:1}19%,59%{opacity:.35}}
+.title-frame{position:relative;margin:14px 0 30px;padding:6px 6px 0}
+.bk{position:absolute;width:48px;height:48px;fill:none;stroke:var(--magenta);stroke-width:3;filter:drop-shadow(0 0 6px rgba(210,31,232,.75));pointer-events:none}
+.bk.tl{top:-12px;left:-12px}
+.bk.tr{top:-12px;right:-12px;transform:scaleX(-1)}
+.bk.bl{bottom:-12px;left:-12px;transform:scaleY(-1)}
+.bk.br{bottom:-12px;right:-12px;transform:scale(-1,-1)}
+.entered .bk path{animation:bkdraw 1s .55s both}
+@keyframes bkdraw{from{stroke-dasharray:140;stroke-dashoffset:140}to{stroke-dasharray:140;stroke-dashoffset:0}}
+.title{font:800 100px/.98 var(--display);text-transform:uppercase;font-kerning:none;font-variant-ligatures:none;perspective:800px;cursor:default;padding:0 18px 0 4px}
+.word{position:relative;display:inline-block;white-space:nowrap;transform:skewX(-9deg);transform-origin:left bottom}
+.word + .word{margin-left:.2em}
+.title.stacked .word{display:table}
+.title.stacked .word + .word{margin-left:0}
+.ch{display:inline-block}
+.word.a .ch{background:linear-gradient(180deg,var(--lime) 28%,var(--green) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.word.b .ch{color:var(--cyan)}
+.title.settled .word.a{filter:drop-shadow(0 0 16px rgba(243,247,1,.28))}
+.title.settled .word.b{filter:drop-shadow(0 0 16px rgba(54,212,244,.4))}
+.word::before,.word::after{content:attr(data-text);position:absolute;left:0;top:0;opacity:0;pointer-events:none;mix-blend-mode:screen}
+.word::before{color:var(--cyan)}
+.word::after{color:var(--red)}
+.title:hover .word{-webkit-mask-image:repeating-linear-gradient(#000 0 3px,rgba(0,0,0,.6) 3px 4px);mask-image:repeating-linear-gradient(#000 0 3px,rgba(0,0,0,.6) 3px 4px)}
+.title:hover .word::before{opacity:.85;animation:gl-a .5s steps(2) infinite}
+.title:hover .word::after{opacity:.85;animation:gl-b .4s steps(2) infinite}
+@keyframes gl-a{0%{transform:translate(-4px,0);clip-path:inset(8% 0 62% 0)}33%{transform:translate(-7px,1px);clip-path:inset(54% 0 12% 0)}66%{transform:translate(-2px,0);clip-path:inset(30% 0 44% 0)}100%{transform:translate(-4px,0);clip-path:inset(72% 0 4% 0)}}
+@keyframes gl-b{0%{transform:translate(4px,0);clip-path:inset(60% 0 16% 0)}33%{transform:translate(6px,-1px);clip-path:inset(4% 0 78% 0)}66%{transform:translate(2px,0);clip-path:inset(42% 0 34% 0)}100%{transform:translate(5px,0);clip-path:inset(18% 0 58% 0)}}
+
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center;padding-bottom:44px}
+.hero-copy .lede{font-size:clamp(20px,1.9vw,26px);line-height:1.35;max-width:30ch;margin-bottom:26px;text-wrap:balance}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+
+/* info band (poster bottom bar) */
+.band-in{display:grid;grid-template-columns:1fr 1.1fr 1.9fr 1fr 1fr;list-style:none;padding:6px 0}
+.band-in li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center;padding:14px clamp(14px,1.8vw,26px)}
+.band-in li + li{border-left:1px solid var(--magenta)}
+.band .k{font:500 11px var(--mono);color:var(--cyan);text-transform:uppercase;align-self:end}
+.band .v{font:700 clamp(18px,1.7vw,24px)/1.15 var(--display);text-transform:uppercase;align-self:start}
+.band .free .v{color:var(--lime)}
+.ico{grid-row:1/3;width:36px;height:36px;fill:none;stroke:var(--magenta);stroke-width:1.6;stroke-linejoin:miter;overflow:visible}
+.ico .blink{fill:var(--lime);stroke:none;animation:blink 1.4s steps(1) infinite}
+.ico .hm,.ico .hh{transform-origin:12px 12px;stroke:var(--cyan)}
+.ico .hm{animation:spin 8s linear infinite}
+.ico .hh{animation:spin 96s linear infinite}
+.i-pin{animation:hop 1.8s ease-in-out infinite}
+.ico .sand{stroke:var(--lime);stroke-dasharray:2 3;animation:sand .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes sand{to{stroke-dashoffset:-5}}
+
+/* VIP pass */
+.pass-stage{perspective:1100px;min-width:0}
+.pass{
+  --rx:0deg;--ry:0deg;--fx:50%;--fy:50%;--fo:0;--px:0;--py:0;
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(76px,10vw,128px);
+  border:1px solid var(--purple);background:var(--panel);box-shadow:0 0 28px rgba(154,34,216,.28);
+  transform:rotateX(var(--rx)) rotateY(var(--ry));will-change:transform;
+}
+.pass-foil{
+  position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:var(--fo);transition:opacity .3s;
+  background:
+    repeating-linear-gradient(62deg,transparent 0 5px,rgba(54,212,244,.07) 5px 6px),
+    linear-gradient(115deg,transparent 32%,rgba(54,212,244,.30) 43%,rgba(243,247,1,.26) 50%,rgba(255,255,255,.2) 55%,transparent 68%);
+  background-size:auto,260% 260%;background-position:0 0,var(--fx) var(--fy);
+}
+.pass-main{padding:clamp(16px,2.4vw,30px);min-width:0}
+.pass-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font:700 11px var(--mono);color:var(--cyan)}
+.pass-id{color:var(--ink)}
+.pass-title{font:800 clamp(36px,5vw,66px)/.95 var(--display);margin:clamp(14px,2.4vw,28px) 0;transform:translate(calc(var(--px)*8px),calc(var(--py)*6px));text-transform:uppercase}
+.pass-title b{color:var(--cyan)}
+.pass dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-top:1px solid var(--line-2);padding-top:14px}
+.pass dt{font:500 10px var(--mono);color:var(--dim)}
+.pass dd{font:700 17px/1.25 var(--display);text-transform:uppercase;overflow-wrap:anywhere}
+.pass-stub{border-left:1px dashed var(--line-2);display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;padding:18px 10px;position:relative}
+.pass-stub::before,.pass-stub::after{content:'';position:absolute;left:-7px;width:13px;height:13px;background:var(--void);border:1px solid var(--purple);transform:rotate(45deg)}
+.pass-stub::before{top:-7px}.pass-stub::after{bottom:-7px}
+.pass-stub span{font:700 10px var(--mono);text-align:center}
+.barcode{width:100%;max-width:76px;flex:1;min-height:90px;max-height:170px;fill:var(--ink)}
+.pass-hint{font:400 11px var(--mono);color:var(--dim);text-align:right;margin-top:12px}
+@media (hover:none){.pass-hint{display:none}}
+
+.ticker{border-bottom:1px solid var(--line-2);overflow:hidden;white-space:nowrap;padding:12px 0;background:var(--void)}
+.ticker-track{display:inline-flex;animation:marquee 38s linear infinite}
+.ticker span{font:700 20px var(--display);text-transform:uppercase;color:var(--dim);display:inline-flex;align-items:center;letter-spacing:.03em}
+.ticker span::after{content:'';width:8px;height:8px;background:var(--magenta);margin:0 28px;transform:rotate(45deg)}
+.ticker span:nth-child(3n+2)::after{background:var(--cyan)}
+.ticker span:nth-child(3n)::after{background:var(--lime)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* =========================================================
+   5. EVENTS (BENTO) + DAY CAPSULES
+   ========================================================= */
+.cap{max-width:620px;margin:8px 0 18px}
+.cap .frame{--c:22px}
+.cap-in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 16px;padding:12px clamp(22px,3vw,40px)}
+.cap-d{font:800 clamp(28px,3.8vw,46px)/1 var(--display);color:var(--cyan);text-transform:uppercase}
+.cap-d sup{font-size:.5em;vertical-align:.7em}
+.cap-n{font:700 12px var(--mono);color:var(--dim);text-transform:uppercase}
+
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px}
+.card{--edge:var(--cyan);position:relative;display:flex;flex-direction:column;border:1px solid var(--line-2);background:var(--panel);min-height:340px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.card.on{border-color:var(--edge);box-shadow:0 0 0 1px var(--edge),0 0 30px rgba(54,212,244,.14)}
+.card::after{content:'';position:absolute;top:0;right:0;width:16px;height:16px;background:var(--line-2);clip-path:polygon(0 0,100% 0,100% 100%);transition:background-color .2s}
+.card.on::after{background:var(--edge)}
+.fx{position:relative;flex:1;min-height:190px;border-bottom:1px solid var(--line-2);overflow:hidden}
+.fx canvas,.fx > svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.card-copy{padding:18px 20px 20px}
+.card-tag{font:500 11px var(--mono);color:var(--dim);display:flex;justify-content:space-between;gap:10px;margin-bottom:8px}
+.card.on .card-tag b{color:var(--lime)}
+.card-tag b{font-weight:500}
+.card h3{font:800 clamp(26px,2.5vw,36px)/1 var(--display);text-transform:uppercase;margin-bottom:6px}
+.card p{color:var(--dim);font-size:16px;line-height:1.45}
+.c-vr{grid-column:span 7;grid-row:span 2;--edge:var(--cyan)}
+.c-maze{--edge:var(--magenta)}
+.c-dec{--edge:var(--lime)}
+.c-maze,.c-dec{grid-column:span 5}
+.c-prompt,.c-pixel,.c-quiz{grid-column:span 4}
+.c-prompt{--edge:var(--cyan)}.c-pixel{--edge:var(--magenta)}.c-quiz{--edge:var(--lime)}
+.c-char,.c-emoji{grid-column:span 6}
+.c-char{--edge:var(--cyan)}.c-emoji{--edge:var(--magenta)}
+.c-keys{grid-column:span 12;flex-direction:row;min-height:380px;--edge:var(--lime)}
+.c-keys .card-copy{order:-1;width:32%;align-self:flex-end}
+.c-keys .fx{border-bottom:0;border-left:1px solid var(--line-2)}
+.c-vr h3{font-size:clamp(34px,4vw,56px)}
+
+.diff{position:absolute;inset:0;overflow:hidden;font:400 11.5px/1.75 var(--mono);color:#C9D0F0}
+.diff-track{will-change:transform}
+.diff div{white-space:pre;padding:0 14px;border-left:3px solid transparent}
+.diff .add{background:rgba(243,247,1,.09);border-color:var(--lime)}
+.diff .del{background:rgba(255,59,78,.11);border-color:var(--red)}
+.diff .hd{color:var(--dim);background:var(--line)}
+.n{color:#FFB454}
+
+.term{position:absolute;inset:0;padding:16px;font:400 12.5px/1.7 var(--mono);display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.term-in{color:var(--cyan);min-height:44px}
+.caret{display:inline-block;width:7px;height:14px;background:var(--cyan);vertical-align:-2px;margin-left:2px;animation:blink .9s steps(1) infinite}
+.term-out{flex:1;line-height:2}
+.tok{background:rgba(54,212,244,.12);padding:2px 0;white-space:pre-wrap}
+.tok:nth-child(3n+2){background:rgba(243,247,1,.12)}
+.tok:nth-child(3n){background:rgba(210,31,232,.16)}
+.term-meta{color:var(--dim);font-size:11px}
+
+.snap{transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .3s;transform-box:fill-box;transform-origin:center;transform:translate(var(--dx,0px),var(--dy,0px)) rotate(var(--r,0deg))}
+.card.on .snap{transform:translate(0,0) rotate(0)}
+.guides{opacity:0;transition:opacity .25s .3s}
+.card.on .guides{opacity:1}
+
+.key{transition:transform .6s cubic-bezier(.3,1.4,.5,1);transform:translate(var(--dx),var(--dy))}
+.card.on .key{transform:translate(0,0)}
+.key polygon{stroke:var(--line-2);stroke-width:1;stroke-linejoin:miter}
+.key .top{fill:#14163A}.key .left{fill:#0C0E2B}.key .right{fill:#080A21}
+.key text{font:700 13px var(--mono);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.card.on .key.hi .top{fill:var(--lime);stroke:var(--lime)}
+.card.on .key.hi text{fill:var(--void)}
+
+/* compact event cards */
+.card.mini{min-height:320px}
+.mini .fx{min-height:200px}
+.qz rect,.qz path,.chs rect,.chs path,.ems rect,.ems path,.ems circle,.ems polygon{fill:none;stroke:var(--line-2);stroke-width:2}
+.qz text{font:700 13px var(--mono);fill:var(--dim)}
+.qz .qline{stroke:var(--dim)}
+.qz .pick{stroke:var(--cyan);opacity:0}
+.qz .tick{stroke:var(--lime);stroke-width:3;stroke-dasharray:40;stroke-dashoffset:40}
+.card.on .qz .pick{opacity:1;animation:pick 1.4s steps(1) forwards}
+.card.on .qz .ans rect{animation:ansbox .01s 1.4s forwards}
+.card.on .qz .tick{animation:tickdraw .35s 1.4s forwards}
+@keyframes pick{0%{transform:translate(0,0)}25%{transform:translate(150px,0)}50%{transform:translate(150px,52px)}75%,100%{transform:translate(0,52px)}}
+@keyframes ansbox{to{stroke:#F3F701;fill:rgba(243,247,1,.1)}}
+@keyframes tickdraw{to{stroke-dashoffset:0}}
+.chs .fig,.chs .arm{stroke:var(--ink)}
+.chs .arm{transform-origin:89px 62px}
+.chs .qm{font:800 70px var(--display);fill:var(--line-2);text-anchor:middle}
+.card.on .chs .al{animation:armL .8s steps(2) infinite alternate}
+.card.on .chs .ar{animation:armR .8s .4s steps(2) infinite alternate}
+.card.on .chs .qm{fill:var(--cyan);animation:blink 1s steps(1) infinite}
+.card.on .chs .slots rect{animation:slot .01s forwards;animation-delay:calc(var(--i) * .45s)}
+@keyframes armL{to{transform:rotate(115deg)}}
+@keyframes armR{to{transform:rotate(-115deg)}}
+@keyframes slot{to{fill:#F3F701;stroke:#F3F701}}
+.ems .face,.ems .eye,.ems .mo{stroke:var(--ink)}
+.ems .eye{transform-box:fill-box;transform-origin:center}
+.ems .mo{opacity:0}
+.ems .m1{opacity:1}
+.ems .clue circle,.ems .clue path{stroke:var(--dim)}
+.card.on .ems .eye{animation:wink 1.6s infinite}
+.card.on .ems .m1{animation:mo1 3s steps(1) infinite}
+.card.on .ems .m2{animation:mo2 3s steps(1) infinite}
+.card.on .ems .m3{animation:mo3 3s steps(1) infinite}
+.card.on .ems .clue *{animation:lit .01s forwards;animation-delay:calc(var(--i) * .5s)}
+@keyframes wink{0%,88%,100%{transform:scaleY(1)}94%{transform:scaleY(.12)}}
+@keyframes mo1{0%{opacity:1}25%,100%{opacity:0}}
+@keyframes mo2{0%{opacity:0}25%{opacity:1}60%{opacity:0}80%,100%{opacity:1}}
+@keyframes mo3{0%{opacity:0}60%{opacity:1}80%,100%{opacity:0}}
+@keyframes lit{to{stroke:#36D4F4}}
+
+/* innovation expo */
+#expo .wrap{padding-top:clamp(56px,8vw,96px)}
+.expo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border:1px solid var(--line-2);background:var(--panel)}
+.expo-lead{padding:clamp(20px,4vw,44px);border-right:1px solid var(--line-2)}
+.bulb{width:52px;height:60px;fill:none;stroke:var(--lime);stroke-width:2;margin-bottom:10px;overflow:visible}
+.bulb .fil{fill:rgba(243,247,1,.1);animation:glow 2.6s ease-in-out infinite}
+.bulb .rays{stroke-dasharray:4 4;animation:rays 1.2s linear infinite}
+@keyframes glow{0%,100%{fill:rgba(243,247,1,.08)}50%{fill:rgba(243,247,1,.45)}}
+@keyframes rays{to{stroke-dashoffset:-8}}
+.expo-lead h3{font:800 clamp(40px,5vw,68px)/.95 var(--display);text-transform:uppercase;margin-bottom:16px;color:var(--cyan)}
+.expo-lead p{color:var(--dim);max-width:36ch}
+.expo-list li{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:16px;padding:clamp(18px,2.6vw,30px) clamp(18px,3vw,36px);border-bottom:1px solid var(--line-2);transition:background-color .2s,box-shadow .2s}
+.expo-list li:last-child{border-bottom:0}
+.expo-list b{font:500 11px var(--mono);color:var(--dim)}
+.expo-list span{font:800 clamp(24px,2.8vw,38px)/1.1 var(--display);text-transform:uppercase;overflow-wrap:anywhere}
+.expo-list li:hover{background:rgba(210,31,232,.1);box-shadow:inset 3px 0 0 var(--magenta)}
+.expo-list li:hover b{color:var(--lime)}
+
+/* =========================================================
+   6. SCHEDULE TRACE
+   ========================================================= */
+.notice{font:500 12px/1.7 var(--mono);border:1px solid var(--line-2);border-left:3px solid var(--lime);padding:10px 14px;color:var(--ink)}
+.trace{--accent:var(--magenta);position:relative;padding-left:62px;max-width:900px}
+.trace-svg{position:absolute;left:0;top:0;width:48px;height:100%;overflow:visible;fill:none}
+.trace-base{stroke:var(--line-2);stroke-width:1.5}
+.trace-live{stroke:var(--magenta);stroke-width:2.5}
+.trace-head{fill:var(--lime)}
+.day{padding:30px 0 14px}
+.day h3{font:800 clamp(34px,4.6vw,56px)/1 var(--display);text-transform:uppercase;color:var(--cyan)}
+.day span,.stop-tag{font:500 11px var(--mono);color:var(--dim)}
+.stop{position:relative;border:1px solid var(--line-2);background:var(--panel);padding:18px 20px;margin-bottom:34px;transition:border-color .3s}
+.stop h4{font:800 26px/1.15 var(--display);text-transform:uppercase;margin:4px 0}
+.stop p{color:var(--dim);font-size:16px}
+.stop::before{content:'';position:absolute;left:-44px;top:21px;width:11px;height:11px;background:var(--void);border:1.5px solid var(--line-2);transform:rotate(45deg);z-index:1;transition:background-color .2s,border-color .2s}
+.stop::after{content:'';position:absolute;left:-31px;top:26px;width:30px;height:1px;background:var(--line-2);transition:background-color .2s}
+.stop.lit{border-color:var(--accent)}
+.stop.lit::before{background:var(--accent);border-color:var(--accent)}
+.stop.lit::after{background:var(--accent)}
+
+/* =========================================================
+   7. DECREE
+   ========================================================= */
+.decree{margin-top:clamp(72px,10vw,128px);border:1px solid var(--purple);position:relative;box-shadow:0 0 34px rgba(154,34,216,.2)}
+.decree::before{content:'';position:absolute;inset:6px;border:1px solid var(--line-2);pointer-events:none}
+.decree-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:20px clamp(20px,5vw,56px);border-bottom:1px solid var(--line-2);font:700 12px var(--mono);text-transform:uppercase}
+.decree-head span:last-child{color:var(--cyan)}
+.decree-body{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.letter{padding:clamp(24px,5vw,56px)}
+.letter h2{font-size:clamp(38px,5vw,66px);margin-bottom:28px}
+.letter p{max-width:62ch;margin-bottom:18px;font-size:19px}
+.letter .sign{font:500 13px/1.8 var(--mono);color:var(--dim);margin:30px 0 0}
+.zero{border-left:1px solid var(--line-2);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px;gap:8px}
+.zero b{font:800 clamp(100px,14vw,200px)/1 var(--display);background:linear-gradient(180deg,var(--lime) 28%,var(--green) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.zero span{font:700 15px/1.6 var(--mono);text-transform:uppercase}
+.zero small{font:400 12px var(--mono);color:var(--dim)}
+
+/* =========================================================
+   8. PASS GENERATOR
+   ========================================================= */
+.claim{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.claim-controls{display:flex;flex-direction:column;gap:14px}
+.claim-form{display:flex;flex-direction:column;gap:14px}
+.field label{display:block;font:500 12px var(--mono);color:var(--dim);margin-bottom:6px}
+.field input{width:100%;min-height:50px;background:var(--panel);border:1px solid var(--line-2);padding:0 14px;font:500 16px var(--mono)}
+.field input:focus{border-color:var(--cyan);outline:0}
+.fine{font:400 12px/1.7 var(--mono);color:var(--dim)}
+.pass-canvas{display:block;width:100%;height:auto;aspect-ratio:1600/720;border:1px solid var(--purple);background:var(--panel);box-shadow:0 0 28px rgba(154,34,216,.25)}
+.pass-canvas.stamped{animation:stamp .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stamp{0%{transform:scale(1.04)}100%{transform:scale(1)}}
+
+/* =========================================================
+   9. FINALE: register strip, neon city, footer
+   ========================================================= */
+.finale{margin-top:clamp(72px,10vw,128px);position:relative}
+.cta-wrap{position:relative;z-index:2}
+.cta{display:grid;grid-template-columns:1fr auto auto auto 1fr;align-items:center;justify-items:center;gap:clamp(8px,2vw,28px)}
+.cta .script{text-align:center;transform:rotate(-5deg)}
+.cta .cta-l{justify-self:end}.cta .cta-r{justify-self:start}
+.chev{width:clamp(60px,7vw,96px)}
+.chev svg{display:block;width:100%;fill:none;stroke:var(--magenta);stroke-width:5;stroke-linejoin:miter;filter:drop-shadow(0 0 6px rgba(210,31,232,.8))}
+.chev.flip{transform:scaleX(-1)}
+.chev path{opacity:.2;animation:chev 1.3s infinite}
+.chev path:nth-child(2){animation-delay:.2s}.chev path:nth-child(3){animation-delay:.4s}
+@keyframes chev{0%,100%{opacity:.2}35%{opacity:1}}
+.qr{display:block;text-decoration:none}
+.qr .frame{--c:16px;--fc:var(--cyan);--bw:3px}
+.qr .frame-in{background:#fff;padding:12px;overflow:hidden}
+.qr-svg{display:block;width:clamp(150px,17vw,210px);height:auto}
+.scanline{position:absolute;left:0;right:0;top:0;height:3px;background:var(--lime);box-shadow:0 0 12px 2px rgba(243,247,1,.8);animation:scan 2.6s ease-in-out infinite alternate}
+@keyframes scan{from{transform:translateY(0)}to{transform:translateY(calc(clamp(150px,17vw,210px) + 20px))}}
+.cta-note{text-align:center;margin-top:20px}
+.city{position:relative;height:clamp(230px,30vw,330px);margin-top:-70px;pointer-events:none}
+.city canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.site-foot{position:relative;z-index:2;border-top:2px solid var(--magenta);background:rgba(3,5,21,.94)}
+.site-foot .wrap{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;padding-top:34px;padding-bottom:34px;font:400 12px/1.8 var(--mono);color:var(--dim)}
+.site-foot strong{display:block;font:800 34px/1.1 var(--display);color:var(--ink);text-transform:uppercase}
+.site-foot .contact{font-size:13px}
+.site-foot .contact b{font:700 18px/1.5 var(--display);color:var(--cyan);text-transform:uppercase;letter-spacing:.04em}
+.site-foot .contact a{display:block;color:var(--ink);font:700 22px/1.35 var(--display);text-decoration:none;text-transform:uppercase;letter-spacing:.03em}
+.site-foot .contact a:hover{color:var(--lime)}
+.toast{position:fixed;left:50%;bottom:20px;z-index:60;width:max-content;max-width:calc(100vw - 32px);transform:translate(-50%,160%);visibility:hidden;background:var(--panel);border:1px solid var(--lime);padding:14px 18px;font:500 12px/1.6 var(--mono);transition:transform .3s,visibility .3s}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+
+/* =========================================================
+   5b. INTERACTIVE LAB (scroll-driven story, three hands-on stages)
+   ========================================================= */
+:root{--bar:57px}
+.story{position:relative;border-bottom:1px solid var(--line-2);background:var(--void)}
+.story-cue{border-bottom:1px solid var(--line-2);padding:16px 0}
+.story-cue-in{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px clamp(14px,3vw,34px);text-align:center}
+.story-cue .script{font-size:clamp(28px,3.4vw,44px);transform:rotate(-2deg)}
+.cue-txt{font:700 12px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.04em}
+.cue-arrow{width:20px;height:34px;fill:none;stroke:var(--magenta);stroke-width:3;filter:drop-shadow(0 0 5px rgba(210,31,232,.8))}
+.cue-arrow path{opacity:.2;animation:chev 1.3s infinite}
+.cue-arrow path:nth-child(2){animation-delay:.2s}.cue-arrow path:nth-child(3){animation-delay:.4s}
+.story-track{position:relative;height:calc((100dvh - var(--bar)) * 3.6)}
+.story-stick{position:sticky;top:var(--bar);height:calc(100dvh - var(--bar));min-height:540px}
+.story-grid{height:100%;display:grid;grid-template-columns:minmax(0,4.4fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:stretch;padding-top:clamp(14px,3vh,32px);padding-bottom:clamp(14px,3vh,32px)}
+
+.story-copy{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:0}
+.beats{display:grid;align-content:center;flex:1}
+.beat{grid-area:1/1;align-self:center;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .35s,transform .35s,visibility 0s .35s}
+.beat.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.beat .k{display:flex;align-items:center;gap:10px;font:700 12px var(--mono);color:var(--cyan);text-transform:uppercase;margin-bottom:14px}
+.beat .k::before{content:'';width:22px;height:2px;background:var(--magenta)}
+.beat h3{font:800 clamp(38px,5vw,76px)/.95 var(--display);text-transform:uppercase;margin-bottom:18px}
+.beat h3 em{font-style:normal;color:var(--lime)}
+.beat p{color:var(--dim);max-width:40ch;margin-bottom:20px}
+.chip{display:inline-flex;align-items:center;gap:10px;font:700 12px/1.3 var(--mono);text-transform:uppercase;padding:9px 14px;border:1px solid var(--line-2);border-left:3px solid var(--magenta);color:var(--ink)}
+.chip::before{content:'';flex:none;width:8px;height:8px;background:var(--cyan);animation:blink 1s steps(1) infinite}
+.chip.done{border-left-color:var(--green);color:var(--lime)}
+.chip.done::before{background:var(--green);animation:none}
+
+.rail{position:relative;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line-2)}
+.rail button{position:relative;background:none;border:0;border-left:1px solid var(--line-2);padding:12px 12px 14px;text-align:left;font:700 11px var(--mono);color:var(--dim);text-transform:uppercase;cursor:pointer;transition:color .2s}
+.rail button:first-child{border-left:0}
+.rail button b{display:block;font:800 24px/1 var(--display);color:var(--line-2);transition:color .2s}
+.rail button:hover{color:var(--ink)}
+.rail button[aria-current="step"]{color:var(--ink)}
+.rail button[aria-current="step"] b{color:var(--magenta)}
+.rail button.done b{color:var(--green)}
+.rail button.done::after{content:'DONE';position:absolute;top:12px;right:10px;font:700 9px var(--mono);color:var(--green)}
+.rail-bar{position:absolute;left:-1px;bottom:-1px;height:3px;width:calc(var(--p,0) * 100% + 1px);background:var(--magenta);pointer-events:none}
+
+.story-stage{position:relative;min-height:0;height:100%}
+.story-stage::before{content:'';position:absolute;inset:6px;background:var(--purple);filter:blur(18px);opacity:.38}
+.story-stage .frame{height:100%;--c:26px}
+.stage{overflow:hidden;background:#050718}
+.stage canvas.fx{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;justify-content:space-between;gap:12px;padding:12px 20px;font:500 10px var(--mono);color:var(--dim);text-transform:uppercase;pointer-events:none}
+.hud b{font-weight:700;color:var(--cyan)}
+.hud .live::before{content:'';display:inline-block;width:7px;height:7px;margin-right:7px;background:var(--green);animation:blink 1.2s steps(1) infinite}
+.lyr{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:44px clamp(14px,2.2vw,30px) 18px;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .35s,transform .35s,visibility 0s .35s}
+.lyr.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+
+/* stage 1: packet */
+.pk{position:relative;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3.3fr) minmax(0,1.8fr);gap:10px}
+.blk{--bc:var(--cyan);position:relative;display:flex;flex-direction:column;gap:10px;min-height:150px;padding:12px 14px 16px;overflow:hidden;text-align:left;color:var(--ink);cursor:pointer;border:1px solid var(--bc);background:rgba(8,11,31,.62);transition:background-color .2s,box-shadow .2s,border-color .3s}
+.blk.pl{--bc:var(--magenta)}.blk.ck{--bc:var(--lime)}
+.blk-k{font:700 11px var(--mono);color:var(--bc)}
+.blk-v{display:block;font:500 12.5px/1.65 var(--mono);white-space:pre;color:var(--ink);overflow:hidden}
+.blk-v .u{color:var(--line-2)}
+.blk .fill{position:absolute;left:0;bottom:0;height:3px;width:calc(var(--f,0) * 100%);background:var(--bc)}
+.blk:hover,.blk:focus-visible,.blk.sel{background:rgba(8,11,31,.88);box-shadow:inset 0 0 0 1px var(--bc)}
+.pk.sealed .blk{border-color:var(--lime)}
+.seal{position:absolute;right:2px;top:-36px;padding:3px 12px;font:800 22px/1.1 var(--display);letter-spacing:.06em;color:var(--lime);border:2px solid var(--lime);transform:rotate(-6deg) scale(1.7);opacity:0;transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.pk.sealed .seal{opacity:1;transform:rotate(-6deg) scale(1)}
+.pk-info{min-height:3.6em;padding:6px 12px;border-left:3px solid var(--magenta);font:500 12.5px/1.6 var(--mono);color:var(--dim)}
+
+/* stage 2: network */
+.net{flex:1;min-height:0;width:100%;display:block;overflow:visible}
+.net.sm .ew{font-size:14px;stroke-width:6px}
+.ed{stroke:var(--line-2);stroke-width:1.5}
+.ed.on{stroke:var(--magenta);stroke-width:3;stroke-dasharray:7 6;animation:flow .8s linear infinite}
+.ed.best{stroke:var(--lime);stroke-width:3;stroke-dasharray:7 6;animation:flow .8s linear infinite}
+.ew{font:700 11px var(--mono);fill:var(--dim);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#050718;stroke-width:5px;pointer-events:none}
+.nd{outline:0}
+.nd .hit{fill:transparent}
+.nd .shape{fill:var(--panel);stroke:var(--line-2);stroke-width:1.6}
+.nd .lbl{font:700 11px var(--mono);fill:var(--dim);text-anchor:middle;pointer-events:none}
+.nd.vis .shape{stroke:var(--magenta);fill:rgba(210,31,232,.18)}
+.nd.cur .shape{stroke:var(--lime);fill:rgba(243,247,1,.16)}
+.nd.cur .lbl{fill:var(--lime)}
+.nd.opt{cursor:pointer}
+.nd.opt .shape{stroke:var(--cyan);animation:optp 1.1s ease-in-out infinite}
+.nd.opt .lbl{fill:var(--cyan)}
+.nd.opt:hover .shape{fill:rgba(54,212,244,.22)}
+.nd:focus-visible .shape{stroke:var(--ink);stroke-width:3}
+.pkt{fill:var(--lime);filter:drop-shadow(0 0 6px rgba(243,247,1,.9))}
+@keyframes flow{to{stroke-dashoffset:-13}}
+@keyframes optp{50%{stroke-width:3.6;fill:rgba(54,212,244,.12)}}
+.net-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.net-stat{display:flex;gap:18px;font:700 12px var(--mono);color:var(--dim)}
+.net-stat b{color:var(--lime);font-size:15px}
+.net-actions{display:flex;gap:8px}
+.btn.sm{min-height:34px;padding:0 14px;font-size:11px;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px))}
+.net-msg{min-height:3.4em;padding:4px 12px;border-left:3px solid var(--magenta);font:500 12.5px/1.6 var(--mono);color:var(--dim)}
+.net-msg.ok{border-color:var(--green);color:var(--ink)}
+
+/* stage 3: cipher wheel */
+.cph{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(14px,3vw,36px)}
+.wheel{display:block;width:clamp(220px,34vw,350px);aspect-ratio:1;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.wheel.grab{cursor:grabbing}
+.w-ring{fill:none;stroke:var(--line-2);stroke-width:1.5}
+.w-out{font:700 18px var(--mono);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.w-in{font:700 17px var(--mono);fill:var(--cyan);text-anchor:middle;dominant-baseline:central}
+.w-tick{stroke:var(--line-2);stroke-width:1}
+.w-mark{fill:var(--lime)}
+.w-hub{font:800 50px var(--display);fill:var(--lime);text-anchor:middle;dominant-baseline:central}
+.w-hubk{font:700 10px var(--mono);fill:var(--dim);text-anchor:middle}
+.cph-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.cph-row{display:flex;flex-direction:column;gap:5px;min-width:0}
+.cph-k{font:700 10.5px/1.4 var(--mono);color:var(--dim);text-transform:uppercase}
+.cph-k b{color:var(--lime)}
+.cph-c,.cph-d{display:block;font:700 clamp(15px,1.7vw,21px)/1.35 var(--mono);letter-spacing:.07em;overflow-wrap:anywhere}
+.cph-c{color:var(--magenta)}
+.cph-d{color:var(--ink)}
+.cph.solved .cph-d{color:var(--lime)}
+.sig{display:flex;justify-content:space-between;font:700 10.5px var(--mono);color:var(--dim)}
+.meter{position:relative;height:6px;background:var(--line)}
+.meter i{position:absolute;inset:0 auto 0 0;width:calc(var(--m,0) * 100%);background:var(--cyan);transition:width .15s}
+.cph.solved .meter i{background:var(--lime)}
+.cph input[type=range]{width:100%;height:28px;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.cph input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--line-2)}
+.cph input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:24px;margin-top:-10px;background:var(--lime);border:0;border-radius:0}
+.cph input[type=range]::-moz-range-track{height:4px;background:var(--line-2)}
+.cph input[type=range]::-moz-range-thumb{width:14px;height:24px;background:var(--lime);border:0;border-radius:0}
+.cph-win{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;border:1px solid var(--green);background:rgba(90,209,12,.1)}
+.cph-win strong{flex-basis:100%;font:800 24px/1.1 var(--display);text-transform:uppercase;color:var(--lime)}
+
+/* lab: layout variants */
+@media (max-width:900px){
+  .story-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px}
+  .story-copy{gap:8px;justify-content:flex-start}
+  .beats{flex:none;align-content:start}
+  .beat{align-self:start}
+  .beat .k{display:none}
+  .beat h3{font-size:clamp(28px,8vw,46px);margin-bottom:8px}
+  .beat p{font-size:15px;margin-bottom:10px}
+  .chip{padding:7px 12px;font-size:11px}
+  .story-stage{min-height:300px}
+  .rail button{display:flex;align-items:baseline;gap:8px;padding:7px 10px 9px;font-size:10.5px}
+  .rail button b{display:inline;font-size:15px}
+  .rail button.done::after{position:static;margin-left:auto;font-size:8.5px}
+  .lyr{padding-top:36px;padding-bottom:12px;gap:8px}
+  .pk{grid-template-columns:minmax(0,1fr);gap:7px}
+  .blk{min-height:0;gap:5px;padding:8px 12px 12px}
+  .blk-v{font-size:11.5px;line-height:1.5}
+  .seal{top:-30px;font-size:18px}
+  .pk-info{min-height:3.2em;padding:4px 10px;font-size:11.5px}
+  .net-bar{flex-wrap:nowrap;gap:6px}
+  .net-stat{gap:10px;font-size:10.5px}
+  .net-stat b{font-size:13px}
+  .net-actions{gap:6px}
+  .btn.sm{min-height:32px;padding:0 10px;font-size:10.5px}
+  .net-msg{min-height:3.1em;padding:3px 10px;font-size:11.5px}
+  .lg{display:none}
+  .cph{grid-template-columns:minmax(0,1fr);justify-items:center;gap:8px}
+  .wheel{width:min(54vw,30dvh,400px)}
+  .cph-side{width:100%;gap:7px}
+  .cph-row{gap:3px}
+  .cph-c,.cph-d{font-size:15px}
+  .cph-win{position:absolute;left:14px;right:14px;bottom:12px;z-index:4;gap:6px 10px;padding:8px 12px;background:#0A1608}
+  .cph-win strong{font-size:20px}
+}
+@media (max-width:900px) and (max-height:780px){.beat p{display:none}}
+@media (max-width:900px) and (max-height:700px){.sigrow{display:none}.net-msg,.pk-info{min-height:0}}
+@media (max-height:560px){
+  .story-track{height:auto}
+  .story-stick{position:relative;top:0;height:auto;min-height:0}
+  .story-grid{height:auto}
+  .story-stage{height:430px;min-height:430px}
+  .beat p{display:block}
+}
+
+/* =========================================================
+   10. RESPONSIVE + MOTION PREFERENCES
+   ========================================================= */
+@media (max-width:1180px){.circuit{display:none}}
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .band-in{grid-template-columns:1fr 1fr}
+  .band-in li:nth-child(odd){border-left:0}
+  .band-in li:nth-child(n+3){border-top:1px solid var(--magenta)}
+  .band-in li:last-child{grid-column:1/-1}
+  .bento{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .c-vr{grid-column:span 6;grid-row:auto;min-height:460px}
+  .c-maze,.c-dec,.c-prompt,.c-pixel,.c-char,.c-emoji{grid-column:span 3}
+  .c-quiz,.c-keys{grid-column:span 6}
+  .expo{grid-template-columns:minmax(0,1fr)}
+  .expo-lead{border-right:0;border-bottom:1px solid var(--line-2)}
+  .decree-body,.claim{grid-template-columns:minmax(0,1fr)}
+  .zero{border-left:0;border-top:1px solid var(--line-2)}
+}
+@media (max-width:720px){
+  .topnav{display:none}
+  .card.card{grid-column:1/-1}
+  .c-keys{flex-direction:column}
+  .c-keys .card-copy{order:0;width:100%;align-self:auto}
+  .c-keys .fx{border-left:0;border-bottom:1px solid var(--line-2);flex:none;height:250px}
+  .cta{grid-template-columns:1fr 1fr;grid-template-areas:"a b" "q q" "c c"}
+  .cta .cta-l{grid-area:a;justify-self:start}
+  .cta .cta-r{grid-area:b;justify-self:end}
+  .cta .qr{grid-area:q}
+  .cta .chev{display:none}
+}
+@media (max-width:480px){
+  .band-in{grid-template-columns:1fr}
+  .band-in li{border-left:0!important;border-top:1px solid var(--magenta)}
+  .band-in li:first-child{border-top:0}
+  .cta-row .btn{width:100%}
+  .pass dl{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+<script>
+  document.documentElement.classList.add('js','locked');
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+</script>
+</head>
+<body>
+
+<!-- ===================== PHASE 1: ACCESS GATE ===================== -->
+<div class="gate" role="dialog" aria-modal="true" aria-label="TECHVERSE access gate">
+  <div class="gate-view">
+    <canvas class="gate-canvas" aria-hidden="true"></canvas>
+    <div class="gate-bar">
+      <span class="gate-bar-id">SATHAYE COLLEGE // CSI MUMBAI CHAPTER // NODE: TECHVERSE_26</span>
+      <span class="gate-bar-right">
+        <button type="button" class="link-btn snd" aria-pressed="true">SND: ON</button>
+        <span><time class="clock">00:00:00</time> IST</span>
+      </span>
+    </div>
+    <div class="gate-center">
+      <div class="gate-stage">
+      <form class="module" novalidate>
+        <svg class="screw tl" viewBox="0 0 10 10" aria-hidden="true"><path d="M0 0h10v10H0z" fill="none" stroke="currentColor"/><path d="M2 5h6M5 2v6" stroke="currentColor"/></svg>
+        <svg class="screw tr" viewBox="0 0 10 10" aria-hidden="true"><path d="M0 0h10v10H0z" fill="none" stroke="currentColor"/><path d="M2 5h6M5 2v6" stroke="currentColor"/></svg>
+        <svg class="screw bl" viewBox="0 0 10 10" aria-hidden="true"><path d="M0 0h10v10H0z" fill="none" stroke="currentColor"/><path d="M2 5h6M5 2v6" stroke="currentColor"/></svg>
+        <svg class="screw br" viewBox="0 0 10 10" aria-hidden="true"><path d="M0 0h10v10H0z" fill="none" stroke="currentColor"/><path d="M2 5h6M5 2v6" stroke="currentColor"/></svg>
+        <div class="module-head"><span>ACCESS UNIT // LOCKED</span><span class="leds" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="module-title">TECHVERSE<span>_26</span></div>
+        <p class="module-sub">Enter the 6-character token printed on your invite.</p>
+        <div class="code">
+          <div class="cells" aria-hidden="true">
+            <span class="cell cur"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span>
+          </div>
+          <input class="code-input" type="text" maxlength="6" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="6-character access token">
+        </div>
+        <button type="submit" class="btn auth">Authenticate</button>
+        <div class="log" aria-live="polite"><p>&gt; AWAITING TOKEN_</p></div>
+        <div class="progress" aria-hidden="true"><i></i></div>
+      </form>
+      <div class="vr-showcase" aria-hidden="true">
+        <div class="vr-aura"></div>
+        <div class="vr-stage-box" title="Drag to inspect 3D VR headset">
+          <canvas class="vr-3d-canvas"></canvas>
+        </div>
+        <div class="vr-shadow"></div>
+        <div class="vr-caption">
+          <div class="vr-caption-top"><span>UNIT: VR_HMD // 3D WEBGL</span><b class="vr-status">STANDBY</b></div>
+          <p>Drag to inspect. Step into TECHVERSE ’26: nine events and the Innovation Expo at Sathaye College.</p>
+        </div>
+      </div>
+      </div>
+    </div>
+    <div class="gate-foot">
+      <span>DEC 18–19, 2026 // VILE PARLE (E)</span>
+      <button type="button" class="link-btn bypass">[BYPASS / DEMO KEY]</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PHASE 2: INVITATION ===================== -->
+<div id="site">
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M1 1h30v30H1z" fill="none" stroke="#9A22D8"/><path d="M5 7h22v6h-8v13h-6V13H5z" fill="#F3F701"/></svg>
+      TECHVERSE_26
+    </a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#lab">Lab</a><a href="#events">Events</a><a href="#expo">Expo</a><a href="#schedule">Schedule</a><a href="#invitation">Invitation</a><a href="#pass">Your pass</a>
+    </nav>
+    <a class="btn solid js-register" href="#pass">Register Now</a>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <canvas class="hero-canvas" aria-hidden="true"></canvas>
+      <svg class="circuit circuit-l" viewBox="0 0 150 760" aria-hidden="true">
+        <path d="M0 40H64L88 64V232L64 256H34V430"/>
+        <path d="M0 300H28L52 324V520L76 544H112V690"/>
+        <path d="M0 600H48L64 616V660"/>
+        <path class="pulse" pathLength="1000" d="M0 40H64L88 64V232L64 256H34V430"/>
+        <path class="pulse" pathLength="1000" d="M0 300H28L52 324V520L76 544H112V690"/>
+        <path class="pulse" pathLength="1000" d="M0 600H48L64 616V660"/>
+        <rect x="30" y="430" width="8" height="8"/><rect x="108" y="690" width="8" height="8"/><rect x="60" y="656" width="8" height="8"/>
+      </svg>
+      <div class="wrap">
+        <p class="hero-pre">Parle Tilak Vidyalaya Association’s Sathaye College (Autonomous 2021-31)<br>Department of Information Technology + CSI Student Branch<br>in collaboration with Computer Society of India, Mumbai Chapter</p>
+        <p class="script flick">UTSAV 2026</p>
+        <div class="title-frame">
+          <svg class="bk tl" viewBox="0 0 48 48" aria-hidden="true"><path d="M3 46V14L14 3H46"/></svg>
+          <svg class="bk tr" viewBox="0 0 48 48" aria-hidden="true"><path d="M3 46V14L14 3H46"/></svg>
+          <svg class="bk bl" viewBox="0 0 48 48" aria-hidden="true"><path d="M3 46V14L14 3H46"/></svg>
+          <svg class="bk br" viewBox="0 0 48 48" aria-hidden="true"><path d="M3 46V14L14 3H46"/></svg>
+          <h1 class="title" aria-label="TECHVERSE '26"><span class="word a" data-text="TECHVERSE" aria-hidden="true">TECHVERSE</span><span class="word b" data-text="’26" aria-hidden="true">’26</span></h1>
+        </div>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="lede">Our annual intercollegiate IT fest. Nine events on day one, an Innovation Expo on day two, and free entry.</p>
+            <div class="cta-row">
+              <a class="btn solid js-register" href="#pass">Register Now</a>
+              <a class="btn js-claim" href="#pass">Claim Department Pass</a>
+            </div>
+          </div>
+          <div class="pass-stage">
+            <div class="pass" tabindex="0" aria-label="VIP digital pass">
+              <div class="pass-main">
+                <div class="pass-top"><span>VIP DIGITAL PASS</span><span class="pass-id">#TV-8842-VIP</span></div>
+                <div class="pass-title">Techverse <b>’26</b></div>
+                <dl>
+                  <div><dt>HOLDER</dt><dd class="pass-name">Guest delegate</dd></div>
+                  <div><dt>DEPARTMENT / COLLEGE</dt><dd class="pass-org">Your contingent</dd></div>
+                  <div><dt>DATES</dt><dd>Dec 18–19, 2026</dd></div>
+                  <div><dt>VENUE</dt><dd>1st Floor Foyer, Sathaye College</dd></div>
+                </dl>
+              </div>
+              <div class="pass-stub">
+                <span>INVITEE</span>
+                <svg class="barcode" viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+                <span>FREE<br>ENTRY</span>
+              </div>
+              <div class="pass-foil" aria-hidden="true"></div>
+            </div>
+            <p class="pass-hint">Move your cursor over the pass to tilt it</p>
+          </div>
+        </div>
+        <div class="band glow">
+          <div class="frame shine">
+            <ul class="frame-in band-in">
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/><rect class="blink" x="14" y="14" width="3" height="3"/></svg><span class="k">Date</span><span class="v">Dec 18–19, 2026</span></li>
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="hh" d="M12 12h4"/><path class="hm" d="M12 12V6"/></svg><span class="k">Time</span><span class="v">10:00 AM to 4:00 PM</span></li>
+              <li><svg class="ico i-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span class="k">Venue</span><span class="v">1st Floor Foyer, Sathaye College, Vile Parle (E), Mumbai</span></li>
+              <li class="free"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v3.2a2 2 0 0 0 0 3.6V18H3v-3.2a2 2 0 0 0 0-3.6z"/><path d="M9 8v10" stroke-dasharray="2 2"/></svg><span class="k">Entry</span><span class="v">Free registration</span></li>
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/><path class="sand" d="M12 14v5"/></svg><span class="k">Countdown</span><span class="v countdown">Dec 18, 2026</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="lab" aria-label="Interactive IT lab with three hands-on stages">
+      <div class="story-cue">
+        <div class="wrap story-cue-in">
+          <span class="script flick">Try it yourself</span>
+          <span class="cue-txt">System check // 3 stages // scroll to start</span>
+          <svg class="cue-arrow" viewBox="0 0 24 40" aria-hidden="true"><path d="M4 6l8 8 8-8"/><path d="M4 18l8 8 8-8"/><path d="M4 30l8 8 8-8"/></svg>
+        </div>
+      </div>
+      <div class="story-track">
+        <div class="story-stick">
+          <div class="wrap story-grid">
+            <div class="story-copy">
+              <div class="beats">
+                <article class="beat on">
+                  <div class="k">Stage 01 // Packet</div>
+                  <h3>Every click starts as a <em>packet.</em></h3>
+                  <p>Scroll to assemble one: header, payload, checksum. Then tap each part to see its job.</p>
+                  <span class="chip">Scroll to build</span>
+                </article>
+                <article class="beat" aria-hidden="true">
+                  <div class="k">Stage 02 // Route</div>
+                  <h3>Routers do this in a blink. <em>Do one yourself.</em></h3>
+                  <p>Start at CLIENT and tap your way to SERVER. Each link shows its delay in ms. Can you find the fastest path?</p>
+                  <span class="chip">Your turn // tap a glowing node</span>
+                </article>
+                <article class="beat" aria-hidden="true">
+                  <div class="k">Stage 03 // Decode</div>
+                  <h3>Then someone <em>scrambles it.</em></h3>
+                  <p>Turn the wheel until the message reads clearly. A warm-up for the events on December 18.</p>
+                  <span class="chip">Your turn // turn the wheel</span>
+                </article>
+              </div>
+              <nav class="rail" aria-label="Lab stages">
+                <button type="button" data-beat="0" aria-current="step"><b>01</b>Pack</button>
+                <button type="button" data-beat="1"><b>02</b>Route</button>
+                <button type="button" data-beat="2"><b>03</b>Decode</button>
+                <i class="rail-bar" aria-hidden="true"></i>
+              </nav>
+            </div>
+
+            <div class="story-stage">
+              <div class="frame"><div class="frame-in stage">
+                <canvas class="fx" aria-hidden="true"></canvas>
+                <div class="hud" aria-hidden="true"><span class="hud-name"><b>STAGE 01</b> // PACKET</span><span class="live">Link live</span></div>
+
+                <div class="lyr l1 on">
+                  <div class="pk" role="group" aria-label="A data packet being assembled. Each block can be tapped for an explanation.">
+                    <button type="button" class="blk hd"><span class="blk-k">HEADER</span><code class="blk-v"></code><i class="fill"></i></button>
+                    <button type="button" class="blk pl"><span class="blk-k">PAYLOAD</span><code class="blk-v"></code><i class="fill"></i></button>
+                    <button type="button" class="blk ck"><span class="blk-k">CHECKSUM</span><code class="blk-v"></code><i class="fill"></i></button>
+                    <span class="seal" aria-hidden="true">SEALED</span>
+                  </div>
+                  <p class="pk-info" aria-live="polite">Scroll down to assemble the packet. Tap a block to see its job.</p>
+                </div>
+
+                <div class="lyr l2">
+                  <svg class="net" role="group" aria-label="Network map. Route a packet from CLIENT to SERVER by selecting connected nodes." preserveAspectRatio="xMidYMid meet"></svg>
+                  <div class="net-bar">
+                    <div class="net-stat"><span>HOPS <b class="n-hops">0</b></span><span>DELAY <b class="n-ms">0</b> MS</span></div>
+                    <div class="net-actions">
+                      <button type="button" class="btn sm n-undo">Undo</button>
+                      <button type="button" class="btn sm n-reset">Reset</button>
+                      <button type="button" class="btn sm n-best"><span class="lg">Show </span>best</button>
+                    </div>
+                  </div>
+                  <p class="net-msg" aria-live="polite">Start at CLIENT and tap a glowing node. The numbers on the links are delays in ms.</p>
+                </div>
+
+                <div class="lyr l3">
+                  <div class="cph">
+                    <svg class="wheel" viewBox="0 0 344 344" aria-hidden="true"></svg>
+                    <div class="cph-side">
+                      <div class="cph-row"><span class="cph-k">Ciphertext</span><code class="cph-c"></code></div>
+                      <div class="cph-row"><span class="cph-k">Decoded with shift <b class="cph-s">00</b></span><code class="cph-d" aria-live="polite"></code></div>
+                      <div class="cph-row sigrow">
+                        <div class="sig"><span>SIGNAL</span><span class="sig-n">0 / 0</span></div>
+                        <div class="meter" aria-hidden="true"><i></i></div>
+                      </div>
+                      <div class="cph-row">
+                        <label class="cph-k" for="shift">Drag the wheel or use this slider</label>
+                        <input id="shift" type="range" min="0" max="25" value="0">
+                      </div>
+                      <div class="cph-win" hidden>
+                        <strong>Decrypted. Entry is free.</strong>
+                        <a class="btn solid sm js-register" href="#pass">Register Now</a>
+                        <button type="button" class="btn sm cph-again">Scramble again</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"></div></div>
+
+    <section id="events">
+      <div class="wrap">
+        <div class="sec-head rise">
+          <h2>Event lineup</h2>
+          <p>Nine events on the first day, then the Innovation Expo. Hover, tap or tab onto a card to run it.</p>
+        </div>
+        <div class="cap glow rise"><div class="frame shine"><div class="frame-in cap-in"><span class="cap-d">18<sup>th</sup> December 2026</span><span class="cap-n">Day 01 // 9 events</span></div></div></div>
+        <div class="bento">
+          <article class="card c-vr rise" tabindex="0" data-fx="vr">
+            <div class="fx"><canvas aria-hidden="true"></canvas></div>
+            <div class="card-copy">
+              <div class="card-tag"><span>VIRTUAL REALITY</span><b>EVT_01</b></div>
+              <h3>VR Room</h3>
+              <p>Step into the VR room and put the headset on.</p>
+            </div>
+          </article>
+          <article class="card c-maze rise" tabindex="0" data-fx="maze">
+            <div class="fx"><canvas aria-hidden="true"></canvas></div>
+            <div class="card-copy">
+              <div class="card-tag"><span>HUNT</span><b>EVT_02</b></div>
+              <h3>Treasure Hunt</h3>
+              <p>Follow the clues and find the way to the treasure.</p>
+            </div>
+          </article>
+          <article class="card c-dec rise" tabindex="0" data-fx="decoder">
+            <div class="fx"><div class="diff" aria-hidden="true"><div class="diff-track"></div></div></div>
+            <div class="card-copy">
+              <div class="card-tag"><span>CIPHER</span><b>EVT_03</b></div>
+              <h3>Detective Decoder</h3>
+              <p>Crack the cipher and read what it hides.</p>
+            </div>
+          </article>
+          <article class="card c-prompt rise" tabindex="0" data-fx="prompt">
+            <div class="fx">
+              <div class="term" aria-hidden="true">
+                <div class="term-in">prompt&gt; <span></span><i class="caret"></i></div>
+                <div class="term-out"></div>
+                <div class="term-meta">tokens: 0</div>
+              </div>
+            </div>
+            <div class="card-copy">
+              <div class="card-tag"><span>GENERATIVE AI</span><b>EVT_04</b></div>
+              <h3>Prompt Battle</h3>
+              <p>Write prompts head to head and see whose output comes out best.</p>
+            </div>
+          </article>
+          <article class="card c-pixel rise" tabindex="0" data-fx="pixel">
+            <div class="fx">
+              <svg viewBox="0 0 320 220" aria-hidden="true">
+                <g class="guides" stroke="#F3F701" stroke-width=".8" stroke-dasharray="3 4"><path d="M160 0v220M0 110h320M80 0v220M240 0v220M0 45h320M0 175h320"/></g>
+                <path class="snap" style="--dx:14px;--dy:-9px;--r:9deg" d="M80 175 L160 45 L240 175 L196 175 C188 148 132 148 124 175 Z" fill="rgba(210,31,232,.14)" stroke="#F1F5FF" stroke-width="1.5"/>
+                <rect class="snap" style="--dx:-12px;--dy:8px;--r:-7deg" x="80" y="45" width="160" height="130" fill="none" stroke="#36D4F4"/>
+                <g fill="#030515" stroke="#36D4F4" stroke-width="1.5">
+                  <path class="snap" style="--dx:-26px;--dy:-18px" d="M76 41h8v8h-8z"/>
+                  <path class="snap" style="--dx:8px;--dy:-24px" d="M156 41h8v8h-8z"/>
+                  <path class="snap" style="--dx:30px;--dy:-12px" d="M236 41h8v8h-8z"/>
+                  <path class="snap" style="--dx:34px;--dy:14px" d="M236 106h8v8h-8z"/>
+                  <path class="snap" style="--dx:18px;--dy:26px" d="M236 171h8v8h-8z"/>
+                  <path class="snap" style="--dx:-10px;--dy:28px" d="M156 171h8v8h-8z"/>
+                  <path class="snap" style="--dx:-32px;--dy:12px" d="M76 171h8v8h-8z"/>
+                  <path class="snap" style="--dx:-28px;--dy:-6px" d="M76 106h8v8h-8z"/>
+                </g>
+                <g class="snap" style="--dx:20px;--dy:18px;--r:22deg" stroke="#F3F701" fill="#F3F701">
+                  <path d="M188 148H132" fill="none"/><path d="M185 145h6v6h-6zM129 145h6v6h-6z"/>
+                </g>
+              </svg>
+            </div>
+            <div class="card-copy">
+              <div class="card-tag"><span>DESIGN</span><b>EVT_05</b></div>
+              <h3>UI/Logo Design</h3>
+              <p>Design a UI or a logo with clean vectors and tight alignment.</p>
+            </div>
+          </article>
+          <article class="card mini c-quiz rise" tabindex="0" data-fx="quiz">
+            <div class="fx">
+              <svg class="qz" viewBox="0 0 320 170" aria-hidden="true">
+                <path class="qline" d="M20 22h170M20 38h96"/>
+                <g class="opt"><rect x="20" y="62" width="130" height="38"/><text x="32" y="86">A</text><path d="M52 81h60"/></g>
+                <g class="opt"><rect x="170" y="62" width="130" height="38"/><text x="182" y="86">B</text><path d="M202 81h78"/></g>
+                <g class="opt ans"><rect x="20" y="114" width="130" height="38"/><text x="32" y="138">C</text><path d="M52 133h56"/></g>
+                <g class="opt"><rect x="170" y="114" width="130" height="38"/><text x="182" y="138">D</text><path d="M202 133h50"/></g>
+                <rect class="pick" x="16" y="58" width="138" height="46"/>
+                <path class="tick" d="M122 128l8 9 16-18"/>
+              </svg>
+            </div>
+            <div class="card-copy">
+              <div class="card-tag"><span>QUIZ</span><b>EVT_06</b></div>
+              <h3>Tech Quiz</h3>
+              <p>Test what you know about technology.</p>
+            </div>
+          </article>
+          <article class="card mini c-char rise" tabindex="0" data-fx="charades">
+            <div class="fx">
+              <svg class="chs" viewBox="0 0 320 170" aria-hidden="true">
+                <rect class="stg" x="24" y="12" width="130" height="146"/>
+                <rect class="fig" x="81" y="34" width="16" height="16"/>
+                <path class="fig" d="M89 50v46M89 96l-17 38M89 96l17 38"/>
+                <path class="arm al" d="M89 62l-26 20"/>
+                <path class="arm ar" d="M89 62l26 20"/>
+                <text class="qm" x="239" y="84">?</text>
+                <g class="slots">
+                  <rect style="--i:0" x="172" y="112" width="22" height="30"/><rect style="--i:1" x="200" y="112" width="22" height="30"/><rect style="--i:2" x="228" y="112" width="22" height="30"/><rect style="--i:3" x="256" y="112" width="22" height="30"/><rect style="--i:4" x="284" y="112" width="22" height="30"/>
+                </g>
+              </svg>
+            </div>
+            <div class="card-copy">
+              <div class="card-tag"><span>ACT AND GUESS</span><b>EVT_07</b></div>
+              <h3>Tech Charades</h3>
+              <p>Act out the term and let your team guess it.</p>
+            </div>
+          </article>
+          <article class="card mini c-emoji rise" tabindex="0" data-fx="emoji">
+            <div class="fx">
+              <svg class="ems" viewBox="0 0 320 170" aria-hidden="true">
+                <polygon class="face" points="76,28 166,28 182,44 182,138 166,154 76,154 60,138 60,44"/>
+                <rect class="eye" x="88" y="66" width="16" height="24"/>
+                <rect class="eye" x="138" y="66" width="16" height="24"/>
+                <path class="mo m1" d="M90 118h62"/>
+                <path class="mo m2" d="M88 112l10 12h46l10-12"/>
+                <rect class="mo m3" x="109" y="106" width="24" height="28"/>
+                <g class="clue" style="--i:0"><rect x="226" y="26" width="76" height="34"/><circle cx="246" cy="43" r="8"/><path d="M264 43h26"/></g>
+                <g class="clue" style="--i:1"><rect x="226" y="68" width="76" height="34"/><path d="M246 76l9 17h-18z"/><path d="M264 85h26"/></g>
+                <g class="clue" style="--i:2"><rect x="226" y="110" width="76" height="34"/><path d="M246 118l9 9-9 9-9-9z"/><path d="M264 127h26"/></g>
+              </svg>
+            </div>
+            <div class="card-copy">
+              <div class="card-tag"><span>PUZZLE</span><b>EVT_08</b></div>
+              <h3>Guess From Emoji</h3>
+              <p>Work out the answer from the emoji clues.</p>
+            </div>
+          </article>
+          <article class="card c-keys rise" tabindex="0" data-fx="keys">
+            <div class="fx"><svg class="keys-svg" viewBox="-160 -75 530 375" aria-hidden="true"></svg></div>
+            <div class="card-copy">
+              <div class="card-tag"><span>HARDWARE</span><b>EVT_09</b></div>
+              <h3>QWERTY Keyboard Assemble</h3>
+              <p>Put every keycap back where it belongs.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="expo">
+      <div class="wrap">
+        <div class="cap glow rise"><div class="frame shine"><div class="frame-in cap-in"><span class="cap-d">19<sup>th</sup> December 2026</span><span class="cap-n">Day 02 // Innovation Expo</span></div></div></div>
+        <article class="expo rise">
+          <div class="expo-lead">
+            <svg class="bulb" viewBox="-8 -8 52 62" aria-hidden="true">
+              <path class="fil" d="M18 4a11 11 0 0 0-6 20c1.4 1.2 2 2.6 2 4v2h8v-2c0-1.4.6-2.8 2-4A11 11 0 0 0 18 4z"/>
+              <path d="M14 34h8M15 38h6"/>
+              <path class="rays" d="M18-6v-2M3 0l-2-2M33 0l2-2M-5 14h-3M41 14h3"/>
+            </svg>
+            <h3>Innovation Expo</h3>
+            <p>Explore amazing projects made by third-year (TY) students of the Department of Information Technology.</p>
+          </div>
+          <ul class="expo-list">
+            <li><b>PRJ_01</b><span>Smart Dustbin</span></li>
+            <li><b>PRJ_02</b><span>Smart Cleaning Robot</span></li>
+            <li><b>PRJ_03</b><span>AeroSense-AQI Monitoring System</span></li>
+            <li><b>AND</b><span>Many more projects</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <div class="rule" aria-hidden="true"><i></i></div>
+
+    <section id="schedule">
+      <div class="wrap">
+        <div class="sec-head rise">
+          <h2>Two days,<br>one circuit</h2>
+          <p class="notice">Open 10:00 AM to 4:00 PM on both days. Entry is free.</p>
+        </div>
+        <div class="trace">
+          <svg class="trace-svg" aria-hidden="true">
+            <defs><clipPath id="trace-clip"><rect x="-10" y="0" width="80" height="0"/></clipPath></defs>
+            <path class="trace-base"/>
+            <path class="trace-live" clip-path="url(#trace-clip)"/>
+            <rect class="trace-head" width="9" height="9"/>
+          </svg>
+          <ol class="trace-list"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="invitation">
+      <div class="wrap">
+        <article class="decree rise">
+          <header class="decree-head"><span>Official invitation</span><span>TECHVERSE ’26</span></header>
+          <div class="decree-body">
+            <div class="letter">
+              <h2>To every department and college contingent</h2>
+              <p>To the Heads of Department, faculty coordinators and students of our fellow colleges,</p>
+              <p>The Department of Information Technology and the CSI Student Branch at Sathaye College, in collaboration with the Computer Society of India, Mumbai Chapter, invite you to take part in <strong>TECHVERSE ’26</strong>, our annual intercollegiate IT fest, on Friday and Saturday, December 18 and 19, 2026, from 10:00 AM to 4:00 PM at the 1st Floor Foyer, Sathaye College, Vile Parle (East), Mumbai.</p>
+              <p>Bring your quiz minds, designers, puzzle solvers and quickest hands. Nine events run on December 18, and the Innovation Expo on December 19 shows projects by our third-year Information Technology students. Registration is free for every participating contingent.</p>
+              <p>We look forward to welcoming you on campus.</p>
+              <p class="sign">With regards,<br>The Organising Team, TECHVERSE ’26<br>Department of Information Technology + CSI Student Branch</p>
+            </div>
+            <aside class="zero"><b>₹0</b><span>Zero registration fees</span><small>For every participating contingent</small></aside>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="pass">
+      <div class="wrap">
+        <div class="sec-head rise">
+          <h2>Claim your pass</h2>
+          <p>Add your name and college, then save your invite pass as an image to share with your contingent.</p>
+        </div>
+        <div class="claim">
+          <div class="claim-controls">
+            <button type="button" class="btn claim-open" aria-expanded="false">Claim Department Pass</button>
+            <form class="claim-form" hidden>
+              <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" maxlength="32" autocomplete="name" required></div>
+              <div class="field"><label for="f-org">Department / College</label><input id="f-org" name="org" maxlength="56" autocomplete="organization" required></div>
+              <button type="submit" class="btn solid">Stamp my pass</button>
+              <button type="button" class="btn download" disabled>Download Invite Pass (.PNG)</button>
+            </form>
+            <a class="btn solid js-register" href="#pass">Register Now</a>
+            <p class="fine">The pass is an invite image and does not register you for events. What you type stays in your browser.</p>
+          </div>
+          <div><canvas class="pass-canvas" width="1600" height="720" role="img" aria-label="Preview of your invite pass"></canvas></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="finale" id="register">
+    <div class="wrap cta-wrap">
+      <div class="cta">
+        <p class="script cta-l">Entry<br>is free</p>
+        <div class="chev" aria-hidden="true"><svg viewBox="0 0 90 40"><path d="M6 6l14 14L6 34"/><path d="M34 6l14 14L34 34"/><path d="M62 6l14 14L62 34"/></svg></div>
+        <a class="qr js-register" href="#pass" aria-label="Register: scan this code with your phone, or tap it">
+          <span class="glow cy" style="display:block"><span class="frame"><span class="frame-in" style="display:block"><svg class="qr-svg" viewBox="-3 -3 35 35" shape-rendering="crispEdges" role="img" aria-label="QR code for the TECHVERSE registration form"><rect x="-3" y="-3" width="35" height="35" fill="#FFFFFF"/><path d="M0 0h7v1h-7zM12 0h2v1h-2zM15 0h1v1h-1zM17 0h1v1h-1zM20 0h1v1h-1zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h7v1h-7zM18 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h2v1h-2zM11 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM19 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h2v1h-2zM14 3h2v1h-2zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h3v1h-3zM15 4h1v1h-1zM17 4h1v1h-1zM19 4h2v1h-2zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM11 5h2v1h-2zM15 5h1v1h-1zM17 5h2v1h-2zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h1v1h-1zM12 7h1v1h-1zM14 7h2v1h-2zM18 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM9 8h2v1h-2zM16 8h1v1h-1zM19 8h2v1h-2zM22 8h5v1h-5zM0 9h1v1h-1zM2 9h2v1h-2zM5 9h1v1h-1zM7 9h1v1h-1zM11 9h1v1h-1zM13 9h2v1h-2zM18 9h3v1h-3zM22 9h3v1h-3zM28 9h1v1h-1zM1 10h1v1h-1zM6 10h1v1h-1zM9 10h2v1h-2zM13 10h5v1h-5zM20 10h2v1h-2zM23 10h2v1h-2zM1 11h3v1h-3zM5 11h1v1h-1zM7 11h3v1h-3zM11 11h3v1h-3zM19 11h2v1h-2zM22 11h2v1h-2zM25 11h1v1h-1zM27 11h1v1h-1zM0 12h4v1h-4zM6 12h1v1h-1zM8 12h2v1h-2zM14 12h3v1h-3zM20 12h2v1h-2zM25 12h2v1h-2zM3 13h1v1h-1zM11 13h2v1h-2zM16 13h1v1h-1zM19 13h1v1h-1zM21 13h4v1h-4zM28 13h1v1h-1zM1 14h1v1h-1zM6 14h3v1h-3zM11 14h1v1h-1zM15 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM25 14h2v1h-2zM1 15h1v1h-1zM3 15h2v1h-2zM7 15h1v1h-1zM9 15h2v1h-2zM12 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h5v1h-5zM24 15h1v1h-1zM27 15h1v1h-1zM2 16h3v1h-3zM6 16h2v1h-2zM15 16h1v1h-1zM20 16h1v1h-1zM23 16h1v1h-1zM25 16h2v1h-2zM0 17h2v1h-2zM3 17h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM10 17h2v1h-2zM13 17h2v1h-2zM16 17h1v1h-1zM20 17h5v1h-5zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM3 18h4v1h-4zM8 18h3v1h-3zM12 18h5v1h-5zM18 18h1v1h-1zM20 18h1v1h-1zM23 18h1v1h-1zM26 18h1v1h-1zM0 19h1v1h-1zM2 19h2v1h-2zM7 19h1v1h-1zM9 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM19 19h2v1h-2zM22 19h2v1h-2zM27 19h1v1h-1zM0 20h1v1h-1zM6 20h3v1h-3zM12 20h1v1h-1zM14 20h3v1h-3zM19 20h6v1h-6zM26 20h3v1h-3zM8 21h2v1h-2zM11 21h1v1h-1zM16 21h1v1h-1zM20 21h1v1h-1zM24 21h5v1h-5zM0 22h7v1h-7zM11 22h1v1h-1zM15 22h6v1h-6zM22 22h1v1h-1zM24 22h3v1h-3zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h2v1h-2zM12 23h1v1h-1zM14 23h3v1h-3zM20 23h1v1h-1zM24 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h1v1h-1zM11 24h2v1h-2zM15 24h2v1h-2zM20 24h5v1h-5zM26 24h2v1h-2zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h2v1h-2zM11 25h1v1h-1zM14 25h1v1h-1zM16 25h1v1h-1zM18 25h2v1h-2zM25 25h4v1h-4zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h12v1h-12zM21 26h7v1h-7zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM13 27h3v1h-3zM20 27h1v1h-1zM22 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h2v1h-2zM11 28h1v1h-1zM13 28h4v1h-4zM19 28h1v1h-1zM21 28h1v1h-1zM23 28h2v1h-2zM26 28h1v1h-1z" fill="#0A0B30"/></svg><i class="scanline"></i></span></span></span>
+        </a>
+        <div class="chev flip" aria-hidden="true"><svg viewBox="0 0 90 40"><path d="M6 6l14 14L6 34"/><path d="M34 6l14 14L34 34"/><path d="M62 6l14 14L62 34"/></svg></div>
+        <p class="script cta-r">Scan to<br>register</p>
+      </div>
+      <p class="fine cta-note">On a phone, tap the code to open the registration form.</p>
+    </div>
+    <div class="city"><canvas aria-hidden="true"></canvas></div>
+    <footer class="site-foot">
+      <div class="wrap">
+        <div><strong>TECHVERSE ’26</strong>Department of Information Technology + CSI Student Branch<br>Sathaye College, Dixit Road, Vile Parle (East), Mumbai</div>
+        <div class="contact"><b>For any queries contact</b><a href="tel:+919653423772">Lakshya: 96534 23772</a><a href="tel:+917400316726">Sanskar: 74003 16726</a></div>
+        <button type="button" class="link-btn relock">[LOCK TERMINAL]</button>
+      </div>
+    </footer>
+  </section>
+  <div class="toast" role="status"></div>
+</div>
+
+<script src="./codes.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(() => {
+'use strict';
+
+/* =========================================================
+   CONFIG: edit these before publishing
+   ========================================================= */
+const AUTH = window.TECHVERSE_AUTH || { maxUses: 3, showBypass: true, apiUrl: '', codes: [] };
+const CONFIG = {
+  codes: AUTH.codes,
+  maxUses: AUTH.maxUses || 3,
+  apiUrl: AUTH.apiUrl || '',
+  showBypass: AUTH.showBypass !== false,
+  registerUrl: 'https://forms.gle/W7xjYZGTQSCQuqfs8',  // decoded from the QR code on the poster; the QR on this page encodes the same link
+  schedule: [
+    { day: 'DAY 01', date: 'Friday, December 18', stops: [
+      ['10:00 AM', 'Doors open', 'The fest opens at the 1st Floor Foyer, Sathaye College.'],
+      ['ALL DAY',  'Nine events', 'VR Room, Treasure Hunt, Tech Quiz, Tech Charades, Prompt Battle, UI/Logo Design, Guess From Emoji, Detective Decoder and QWERTY Keyboard Assemble.'],
+      ['4:00 PM',  'Day one closes', 'Back on December 19 for the Innovation Expo.']
+    ]},
+    { day: 'DAY 02', date: 'Saturday, December 19', stops: [
+      ['10:00 AM', 'Innovation Expo opens', 'Projects by third-year students of Information Technology.'],
+      ['ALL DAY',  'On show', 'Smart Dustbin, Smart Cleaning Robot, AeroSense-AQI Monitoring System and many more projects.'],
+      ['4:00 PM',  'Fest closes', 'Thank you for visiting TECHVERSE ’26.']
+    ]}
+  ]
+};
+
+/* =========================================================
+   UTILITIES
+   ========================================================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const root = document.documentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const GLYPHS = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&/<>';
+const rand = s => s[Math.floor(Math.random() * s.length)];
+const seeded = seed => () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+/* palette comes from the CSS tokens so the whole site stays in sync */
+const css = getComputedStyle(root);
+const tok = n => css.getPropertyValue(n).trim();
+const ACCENT = tok('--cyan'), LIME = tok('--lime'), GREEN = tok('--green'), INK = tok('--ink'), DIM = tok('--dim'),
+      LINE = tok('--line-2'), PURPLE = tok('--purple'), MAGENTA = tok('--magenta'), RED = tok('--red'), PANEL = tok('--panel');
+const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
+
+/* one rAF loop; only draws what is on screen */
+const Loop = (() => {
+  const items = new Map();
+  const io = new IntersectionObserver(es => es.forEach(e => { const it = items.get(e.target); if (it) it.visible = e.isIntersecting; }));
+  let last = performance.now();
+  const frame = now => {
+    const dt = Math.min(50, now - last); last = now;
+    items.forEach(it => { if (it.visible && it.el.isConnected) it.fn(dt, now); });
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+  return { add(el, fn) { items.set(el, { el, fn, visible: false }); io.observe(el); } };
+})();
+
+/* DPR-aware canvas that tracks its own size (first size arrives via the observer) */
+function surface(canvas, onResize, dprMax = 2) {
+  const s = { ctx: canvas.getContext('2d'), w: 0, h: 0, dpr: 1 };
+  const size = () => {
+    const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(dprMax, window.devicePixelRatio || 1);
+    if (!w || !h || (w === s.w && h === s.h)) return;
+    s.w = w; s.h = h; s.dpr = dpr;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    s.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    onResize && onResize(s);
+  };
+  new ResizeObserver(size).observe(canvas);
+  return s;
+}
+
+/* synthesised UI sounds, no audio files */
+const Sound = (() => {
+  let ac, on = true;
+  const tone = (f, dur, type = 'square', vol = .025, at = 0) => {
+    if (!on) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+      const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at;
+      o.type = type; o.frequency.value = f;
+      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur);
+    } catch (e) { /* audio unavailable */ }
+  };
+  return {
+    key: () => tone(1500 + Math.random() * 500, .03),
+    error: () => { tone(130, .32, 'sawtooth', .06); tone(92, .32, 'square', .03, .06); },
+    grant: () => [440, 660, 880, 1320].forEach((f, i) => tone(f, .13, 'triangle', .06, i * .09)),
+    door: () => tone(52, .9, 'sawtooth', .07),
+    toggle: () => (on = !on)
+  };
+})();
+
+/* clocks (always IST) */
+const timeFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+const dateFmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' });
+function tickClock() {
+  const now = new Date();
+  $$('.clock').forEach(el => el.textContent = timeFmt.format(now));
+  const days = Math.round((Date.parse('2026-12-18') - Date.parse(dateFmt.format(now))) / 864e5);
+  $('.countdown').textContent =
+    days > 1 ? `${days} days to go` : days === 1 ? 'Starts tomorrow' :
+    days === 0 ? 'Day 1 is today' : days === -1 ? 'Day 2 is today' : 'Edition concluded';
+}
+tickClock(); setInterval(tickClock, 1000);
+
+/* =========================================================
+   GATE
+   ========================================================= */
+(function gateModule() {
+  const gate = $('.gate'), view = $('.gate-view'), form = $('.module'), input = $('.code-input');
+  const cells = $$('.cell'), logEl = $('.log'), canvas = $('.gate-canvas');
+  const vrBox = $('.vr-showcase'), vrStage = $('.vr-stage-box'), vrCanvas = $('.vr-3d-canvas'), vrStatus = $('.vr-status');
+  const site = $('#site');
+  let prev = '', busy = false, autoTimer = 0, flashTimer = 0;
+  site.inert = true;
+
+  /* reactive dot matrix */
+  const s = surface(canvas, () => draw(0, performance.now()));
+  const mouse = { x: -999, y: -999 };
+  const vrTarget = { x: 0, y: 0 };
+  gate.addEventListener('pointermove', e => {
+    mouse.x = e.clientX; mouse.y = e.clientY;
+    vrTarget.x = clamp((e.clientX / Math.max(1, innerWidth) - .5) * .55, -.3, .3);
+    vrTarget.y = clamp((e.clientY / Math.max(1, innerHeight) - .5) * .42, -.24, .24);
+  });
+  gate.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; vrTarget.x = vrTarget.y = 0; });
+  function draw(dt, t) {
+    const { ctx, w, h } = s, gap = 28;
+    const color = view.classList.contains('ok') ? GREEN : view.classList.contains('err') ? RED : ACCENT;
+    ctx.clearRect(0, 0, w, h);
+    const sweep = reduce ? -99 : (t * .09) % (h + 200) - 100;
+    for (let y = gap / 2; y < h; y += gap) {
+      for (let x = gap / 2; x < w; x += gap) {
+        const dx = x - mouse.x, dy = y - mouse.y, d = Math.hypot(dx, dy);
+        const k = d < 150 ? 1 - d / 150 : 0;
+        const scan = Math.max(0, 1 - Math.abs(y - sweep) / 40);
+        const size = 1.5 + k * 3.5 + scan * .8;
+        ctx.globalAlpha = .26 + k * .75 + scan * .35;
+        ctx.fillStyle = k > .05 || scan > .1 ? color : '#5B4FA8';
+        ctx.fillRect(x + (d ? dx / d : 0) * k * 9 - size / 2, y + (d ? dy / d : 0) * k * 9 - size / 2, size, size);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+  if (!reduce) Loop.add(canvas, draw);
+
+  /* ---------- True 3D WebGL VR Headset (Three.js) ---------- */
+  let vrPulse = 0, vrRenderer = null;
+  (function init3DVR() {
+    if (!vrCanvas || !window.THREE) return;
+    const T = window.THREE;
+    let renderer;
+    try {
+      renderer = new T.WebGLRenderer({ canvas: vrCanvas, alpha: true, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+    } catch (e) { return; }
+    vrRenderer = renderer;
+    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    renderer.toneMapping = T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.outputEncoding = T.sRGBEncoding;
+
+    const scene = new T.Scene();
+    const camera = new T.PerspectiveCamera(34, 1, 0.1, 100);
+    camera.position.set(0, 0.48, 5.75);
+
+    /* Procedural studio reflection environment for glossy curved visor glass */
+    const pmrem = new T.PMREMGenerator(renderer);
+    const envScene = new T.Scene();
+    envScene.background = new T.Color(0x050918);
+    const softbox = (w, h, col, x, y, z, rx, ry) => {
+      const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: col, side: T.DoubleSide }));
+      m.position.set(x, y, z); m.rotation.set(rx, ry, 0); envScene.add(m);
+    };
+    softbox(12, 3.2, 0xd8f6ff, 0, 5.5, 4, Math.PI / 3, 0);
+    softbox(8, 2.2, 0x36d4f4, 6, 1.5, 4, 0, -Math.PI / 3);
+    softbox(7, 2.0, 0x5c85b8, -6, 2.5, 3, 0, Math.PI / 3);
+    softbox(10, 1.8, 0x1c3a54, 0, -5, 2, -Math.PI / 2, 0);
+    const envRT = pmrem.fromScene(envScene, 0.04);
+    scene.environment = envRT.texture;
+    pmrem.dispose();
+
+    /* Studio + reactive neon lights */
+    scene.add(new T.AmbientLight(0x527494, 0.32));
+    const keyLight = new T.DirectionalLight(0xdaf0ff, 1.05);
+    keyLight.position.set(4.5, 5.5, 6.0);
+    scene.add(keyLight);
+    const rimLight = new T.PointLight(0x36d4f4, 2.9, 16);
+    rimLight.position.set(-4.0, 2.2, 3.2);
+    scene.add(rimLight);
+    const fillLight = new T.PointLight(0x1e4e6e, 1.2, 14);
+    fillLight.position.set(3.5, -2.5, -3.0);
+    scene.add(fillLight);
+
+    /* Helper: curve geometry ergonomically around the head */
+    const curveWrap = (geo, k = 0.13) => {
+      const pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i), z = pos.getZ(i);
+        pos.setZ(i, z - x * x * k);
+      }
+      geo.computeVertexNormals();
+      return geo;
+    };
+
+    /* Helper: rounded visor contour with ergonomic nose recess */
+    const visorShape = (W, H, R, nose = true) => {
+      const s = new T.Shape(), hw = W / 2, hh = H / 2;
+      s.moveTo(-hw + R, hh);
+      s.lineTo(hw - R, hh);
+      s.quadraticCurveTo(hw, hh, hw, hh - R);
+      s.lineTo(hw, -hh + R);
+      s.quadraticCurveTo(hw, -hh, hw - R, -hh);
+      if (nose) {
+        s.lineTo(0.28, -hh);
+        s.quadraticCurveTo(0.14, -hh, 0.10, -hh + 0.16);
+        s.quadraticCurveTo(0, -hh + 0.25, -0.10, -hh + 0.16);
+        s.quadraticCurveTo(-0.14, -hh, -0.28, -hh);
+      }
+      s.lineTo(-hw + R, -hh);
+      s.quadraticCurveTo(-hw, -hh, -hw, -hh + R);
+      s.lineTo(-hw, hh - R);
+      s.quadraticCurveTo(-hw, hh, -hw + R, hh);
+      return s;
+    };
+
+    /* Materials matching the dark slate-teal VR headset */
+    const matShell = new T.MeshStandardMaterial({ color: 0x0d1524, metalness: 0.52, roughness: 0.34 });
+    const matDarkTrim = new T.MeshStandardMaterial({ color: 0x070b14, metalness: 0.72, roughness: 0.24 });
+    const matTealPad = new T.MeshStandardMaterial({ color: 0x1a3846, metalness: 0.15, roughness: 0.74 });
+    const matFoam = new T.MeshStandardMaterial({ color: 0x141926, metalness: 0.05, roughness: 0.92 });
+    const matGlass = new T.MeshStandardMaterial({ color: 0x050e1a, metalness: 0.96, roughness: 0.06, envMapIntensity: 1.55 });
+    const matAccent = new T.MeshStandardMaterial({ color: 0x36d4f4, emissive: 0x36d4f4, emissiveIntensity: 1.6, roughness: 0.2 });
+    const matLens = new T.MeshStandardMaterial({ color: 0x0f2c40, emissive: 0x165e78, emissiveIntensity: 0.7, metalness: 0.85, roughness: 0.1 });
+
+    const rootGroup = new T.Group();
+    scene.add(rootGroup);
+
+    const hmd = new T.Group();
+    hmd.position.set(0, 0.05, 0.15);
+    rootGroup.add(hmd);
+
+    /* 1. Main curved matte housing */
+    const bodyGeo = curveWrap(new T.ExtrudeGeometry(visorShape(2.15, 1.12, 0.34, true), {
+      depth: 0.62, bevelEnabled: true, bevelThickness: 0.16, bevelSize: 0.12, bevelSegments: 8, curveSegments: 24
+    }), 0.14);
+    bodyGeo.translate(0, 0, -0.15);
+    hmd.add(new T.Mesh(bodyGeo, matShell));
+
+    /* 2. Front glossy curved visor glass */
+    const glassGeo = curveWrap(new T.ExtrudeGeometry(visorShape(2.04, 1.02, 0.30, true), {
+      depth: 0.06, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.05, bevelSegments: 6, curveSegments: 24
+    }), 0.14);
+    glassGeo.translate(0, 0, 0.56);
+    hmd.add(new T.Mesh(glassGeo, matGlass));
+
+    /* 3. Metallic bezel trim framing the visor */
+    const bezelGeo = curveWrap(new T.ExtrudeGeometry(visorShape(2.14, 1.10, 0.33, true), {
+      depth: 0.05, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 4, curveSegments: 24
+    }), 0.14);
+    bezelGeo.translate(0, 0, 0.51);
+    hmd.add(new T.Mesh(bezelGeo, matDarkTrim));
+
+    /* 4. Subtle glowing status light bar along upper visor edge */
+    const ledGeo = curveWrap(new T.BoxGeometry(0.46, 0.032, 0.04, 12, 1, 1), 0.14);
+    const ledMesh = new T.Mesh(ledGeo, matAccent);
+    ledMesh.position.set(0, 0.565, 0.58);
+    hmd.add(ledMesh);
+
+    /* 5. Four corner tracking camera lenses on the front housing */
+    const camRingGeo = new T.CylinderGeometry(0.065, 0.072, 0.05, 18);
+    camRingGeo.rotateX(Math.PI / 2);
+    const camLensGeo = new T.SphereGeometry(0.046, 16, 12);
+    [[-0.86, 0.36], [0.86, 0.36], [-0.88, -0.30], [0.88, -0.30]].forEach(([cx, cy]) => {
+      const cz = 0.62 - cx * cx * 0.14;
+      const g = new T.Group();
+      g.position.set(cx, cy, cz);
+      g.rotation.y = cx * 0.28;
+      g.add(new T.Mesh(camRingGeo, matDarkTrim));
+      const lens = new T.Mesh(camLensGeo, matLens);
+      lens.position.z = 0.015;
+      g.add(lens);
+      hmd.add(g);
+    });
+
+    /* 6. Rear ergonomic foam facial interface + dual recessed Fresnel lenses */
+    const foamGeo = curveWrap(new T.ExtrudeGeometry(visorShape(1.96, 0.98, 0.30, true), {
+      depth: 0.28, bevelEnabled: true, bevelThickness: 0.10, bevelSize: 0.09, bevelSegments: 6, curveSegments: 20
+    }), 0.16);
+    foamGeo.translate(0, 0, -0.42);
+    hmd.add(new T.Mesh(foamGeo, matFoam));
+
+    const eyeBarrelGeo = new T.CylinderGeometry(0.28, 0.31, 0.16, 28);
+    eyeBarrelGeo.rotateX(Math.PI / 2);
+    const eyeOpticGeo = new T.SphereGeometry(0.25, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.45);
+    eyeOpticGeo.rotateX(-Math.PI / 2);
+    [-0.44, 0.44].forEach(ex => {
+      const barrel = new T.Mesh(eyeBarrelGeo, matDarkTrim);
+      barrel.position.set(ex, 0.02, -0.44);
+      hmd.add(barrel);
+      const optic = new T.Mesh(eyeOpticGeo, matLens);
+      optic.position.set(ex, 0.02, -0.50);
+      hmd.add(optic);
+    });
+
+    /* 7. Side hinges & sweeping ergonomic side arms (matching attached VR headset) */
+    const hingeGeo = new T.BoxGeometry(0.14, 0.38, 0.26);
+    const boltGeo = new T.CylinderGeometry(0.06, 0.06, 0.18, 16);
+    boltGeo.rotateZ(Math.PI / 2);
+    [-1, 1].forEach(side => {
+      const hx = side * 1.18;
+      const hinge = new T.Mesh(hingeGeo, matDarkTrim);
+      hinge.position.set(hx, 0.02, 0.02);
+      hmd.add(hinge);
+      const bolt = new T.Mesh(boltGeo, matShell);
+      bolt.position.set(hx + side * 0.02, 0.02, 0.02);
+      hmd.add(bolt);
+
+      /* Main rigid side strap bar sweeping back */
+      const armCurve = new T.CatmullRomCurve3([
+        new T.Vector3(hx, 0.02, 0.0),
+        new T.Vector3(side * 1.24, 0.03, -0.78),
+        new T.Vector3(side * 1.10, -0.02, -1.52),
+        new T.Vector3(side * 0.68, -0.10, -1.98),
+        new T.Vector3(0, -0.14, -2.14)
+      ]);
+      const armGeo = new T.TubeGeometry(armCurve, 28, 0.095, 10, false);
+      armGeo.scale(0.55, 1.55, 1);
+      hmd.add(new T.Mesh(armGeo, matShell));
+
+      /* Sculpted downward ear/temple wing matching the reference headset */
+      const wingCurve = new T.CatmullRomCurve3([
+        new T.Vector3(side * 1.16, 0.02, -1.15),
+        new T.Vector3(side * 1.14, -0.45, -1.24),
+        new T.Vector3(side * 0.98, -0.82, -1.04)
+      ]);
+      const wingGeo = new T.TubeGeometry(wingCurve, 18, 0.085, 10, false);
+      wingGeo.scale(0.6, 1, 1.35);
+      hmd.add(new T.Mesh(wingGeo, matDarkTrim));
+    });
+
+    /* Rear cradle pad */
+    const padGeo = new T.BoxGeometry(0.92, 0.34, 0.14);
+    const pad = new T.Mesh(padGeo, matTealPad);
+    pad.position.set(0, -0.14, -2.08);
+    hmd.add(pad);
+
+    /* 8. Curved overhead halo strap (outer slate + inner teal cushion) */
+    const topCurveOuter = new T.CatmullRomCurve3([
+      new T.Vector3(0, 0.62, 0.12),
+      new T.Vector3(0, 1.08, -0.48),
+      new T.Vector3(0, 0.92, -1.36),
+      new T.Vector3(0, 0.34, -1.94),
+      new T.Vector3(0, -0.12, -2.10)
+    ]);
+    const topOuterGeo = new T.TubeGeometry(topCurveOuter, 32, 0.085, 10, false);
+    topOuterGeo.scale(2.4, 0.52, 1);
+    hmd.add(new T.Mesh(topOuterGeo, matShell));
+
+    const topInnerGeo = new T.TubeGeometry(topCurveOuter, 32, 0.072, 10, false);
+    topInnerGeo.scale(2.1, 0.45, 1);
+    topInnerGeo.translate(0, -0.045, 0.02);
+    hmd.add(new T.Mesh(topInnerGeo, matTealPad));
+
+    /* Center the headset pivot around its visual center of mass */
+    hmd.position.set(0, -0.06, 0.56); rootGroup.scale.setScalar(1.08);
+
+    /* 9. Real 3D orbital gyro rings passing in front & behind the VR headset */
+    const ringMat1 = new T.MeshBasicMaterial({ color: 0x36d4f4, transparent: true, opacity: 0.46 });
+    const ringMat2 = new T.MeshBasicMaterial({ color: 0xf3f701, transparent: true, opacity: 0.30 });
+    const ring1 = new T.Mesh(new T.TorusGeometry(2.18, 0.011, 8, 96), ringMat1);
+    ring1.rotation.set(1.25, -0.28, 0);
+    rootGroup.add(ring1);
+    const ring2 = new T.Mesh(new T.TorusGeometry(1.92, 0.008, 8, 96), ringMat2);
+    ring2.rotation.set(1.12, 0.42, 0.3);
+    rootGroup.add(ring2);
+
+    /* 10. Subtle 3D floating micro-particles */
+    const pCount = 42, pPos = new Float32Array(pCount * 3);
+    const prnd = seeded(26);
+    for (let i = 0; i < pCount; i++) {
+      const rad = 1.65 + prnd() * 1.25, th = prnd() * Math.PI * 2, ph = (prnd() - 0.5) * 1.8;
+      pPos[i * 3] = Math.cos(th) * rad;
+      pPos[i * 3 + 1] = ph;
+      pPos[i * 3 + 2] = Math.sin(th) * rad;
+    }
+    const pGeo = new T.BufferGeometry();
+    pGeo.setAttribute('position', new T.BufferAttribute(pPos, 3));
+    const pMat = new T.PointsMaterial({ color: 0x36d4f4, size: 0.045, transparent: true, opacity: 0.7 });
+    const particles = new T.Points(pGeo, pMat);
+    rootGroup.add(particles);
+
+    /* Drag-to-spin interaction on the 3D stage */
+    let dragging = false, lastX = 0, lastY = 0, dragYaw = 0, dragPitch = 0, velYaw = 0;
+    vrStage.addEventListener('pointerdown', e => {
+      dragging = true; lastX = e.clientX; lastY = e.clientY; velYaw = 0;
+      vrStage.classList.add('dragging');
+      vrStage.setPointerCapture(e.pointerId);
+    });
+    vrStage.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      dragYaw += dx * 0.012;
+      velYaw = dx * 0.012;
+      dragPitch = clamp(dragPitch + dy * 0.009, -0.65, 0.65);
+    });
+    const endDrag = () => { dragging = false; vrStage.classList.remove('dragging'); };
+    vrStage.addEventListener('pointerup', endDrag);
+    vrStage.addEventListener('pointercancel', endDrag);
+
+    /* Responsive sizing */
+    function resize3D() {
+      const w = vrStage.clientWidth, h = vrStage.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    new ResizeObserver(resize3D).observe(vrStage);
+    resize3D();
+
+    /* Animation loop: smooth floating + 360° 3D rotation + reactive colors */
+    let spinY = -0.78, tSec = 0, smoothX = 0, smoothY = 0;
+    const colCyan = new T.Color(0x36d4f4), colRed = new T.Color(0xff3b4e), colGreen = new T.Color(0x5ad10c), curCol = colCyan.clone();
+
+    function render3D(dt) {
+      const sec = dt / 1000;
+      tSec += sec;
+      const isErr = view.classList.contains('err'), isOk = view.classList.contains('ok');
+      const targetCol = isOk ? colGreen : isErr ? colRed : colCyan;
+      curCol.lerp(targetCol, Math.min(1, sec * 8));
+      rimLight.color.copy(curCol);
+      matAccent.color.copy(curCol);
+      matAccent.emissive.copy(curCol);
+      ringMat1.color.copy(curCol);
+      pMat.color.copy(curCol);
+
+      vrPulse *= Math.pow(0.08, sec);
+      rimLight.intensity = 2.6 + vrPulse * 2.4 + (isOk ? 1.2 : 0);
+      matAccent.emissiveIntensity = 1.6 + vrPulse * 2.2;
+
+      if (!reduce) {
+        if (!dragging) {
+          spinY += sec * (isOk ? 2.1 : 0.48) + velYaw;
+          velYaw *= Math.pow(0.04, sec);
+          dragPitch *= Math.pow(0.25, sec);
+        } else {
+          spinY += dragYaw; dragYaw = 0;
+        }
+        smoothX += (vrTarget.x - smoothX) * 0.08;
+        smoothY += (vrTarget.y - smoothY) * 0.08;
+
+        rootGroup.position.y = Math.sin(tSec * 1.35) * 0.22;
+        hmd.rotation.y = spinY + smoothX;
+        hmd.rotation.x = 0.12 + Math.sin(tSec * 0.9) * 0.08 + smoothY + dragPitch;
+        hmd.rotation.z = Math.cos(tSec * 0.75) * 0.06;
+
+        ring1.rotation.z += sec * (isOk ? 1.4 : 0.32);
+        ring2.rotation.z -= sec * (isOk ? 1.1 : 0.24);
+        particles.rotation.y -= sec * 0.16;
+      } else {
+        hmd.rotation.set(0.08, -0.52, -0.04);
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    render3D(16);
+    if (!reduce) Loop.add(vrCanvas, render3D);
+    document.addEventListener('tv:unlock', () => {
+      setTimeout(() => { envRT.dispose(); renderer.dispose(); }, 1300);
+    }, { once: true });
+  })();
+
+  const log = (...lines) => { logEl.innerHTML = lines.map(l => `<p>${l}</p>`).join(''); };
+  function flash() {
+    form.classList.add('flash');
+    vrBox && vrBox.classList.add('pulse'); vrPulse = 1;
+    if (vrStatus && !busy) vrStatus.textContent = 'SYNCING';
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(() => {
+      form.classList.remove('flash');
+      vrBox && vrBox.classList.remove('pulse');
+      if (vrStatus && !busy) vrStatus.textContent = input.value.length ? `TOKEN ${input.value.length}/6` : 'STANDBY';
+    }, 110);
+  }
+  function scramble(cell, final) {
+    clearInterval(cell._t);
+    if (reduce) { cell.textContent = final; return; }
+    let n = 0;
+    cell._t = setInterval(() => {
+      if (++n > 5) { clearInterval(cell._t); cell.textContent = final; }
+      else cell.textContent = rand(GLYPHS);
+    }, 32);
+  }
+  function render() {
+    const v = input.value;
+    cells.forEach((c, i) => {
+      c.classList.toggle('filled', i < v.length);
+      c.classList.toggle('cur', i === v.length);
+      if (v[i] !== prev[i]) {
+        if (v[i]) scramble(c, v[i]);
+        else { clearInterval(c._t); c.textContent = ''; }
+      }
+    });
+    prev = v;
+  }
+  input.addEventListener('input', () => {
+    if (busy) { input.value = prev; return; }
+    input.value = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+    flash(); Sound.key(); render();
+    clearTimeout(autoTimer);
+    if (input.value.length === 6) autoTimer = setTimeout(submit, 320);
+  });
+  form.addEventListener('submit', e => { e.preventDefault(); submit(); });
+
+  const STORE_KEY = 'tv26_code_uses_v1';
+  const validSet = new Set(CONFIG.codes);
+  function loadUses() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; }
+    catch (e) { return {}; }
+  }
+  function saveUses(map) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+  function getUsage(code) { return Number(loadUses()[code] || 0); }
+  function recordUsage(code) {
+    const map = loadUses();
+    const next = Number(map[code] || 0) + 1;
+    map[code] = next;
+    saveUses(map);
+    return next;
+  }
+
+  async function verifyCode(v) {
+    if (CONFIG.apiUrl) {
+      try {
+        const res = await fetch(CONFIG.apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ code: v })
+        });
+        const data = await res.json();
+        if (data && data.ok) return { ok: true, used: data.used, maxUses: data.maxUses || CONFIG.maxUses };
+        if (data && data.reason === 'EXHAUSTED') return { ok: false, reason: 'EXHAUSTED', used: data.used, maxUses: data.maxUses || CONFIG.maxUses };
+        return { ok: false, reason: 'INVALID' };
+      } catch (e) { /* fall back to local tracking if remote validator unreachable */ }
+    }
+    if (!validSet.has(v)) return { ok: false, reason: 'INVALID' };
+    const used = getUsage(v);
+    if (used >= CONFIG.maxUses) return { ok: false, reason: 'EXHAUSTED', used, maxUses: CONFIG.maxUses };
+    return { ok: true, used: recordUsage(v), maxUses: CONFIG.maxUses };
+  }
+
+  async function submit() {
+    clearTimeout(autoTimer);
+    if (busy) return;
+    const v = input.value;
+    if (v.length < 6) { fail(`&gt; TOKEN INCOMPLETE: ${v.length}/6`); return; }
+    busy = true;
+    log('&gt; CHECKING ACCESS TOKEN...');
+    const res = await verifyCode(v);
+    if (res.ok) grant(res.used, res.maxUses);
+    else if (res.reason === 'EXHAUSTED') {
+      fail(`&gt; ERR_429: TOKEN EXHAUSTED (${res.used}/${res.maxUses} USES)`, '&gt; THIS CODE REACHED ITS 3-USE LIMIT', 'EXHAUSTED');
+    } else {
+      fail('&gt; ERR_403: INVALID ACCESS TOKEN');
+    }
+  }
+
+  function fail(message, hint = '&gt; CHECK YOUR INVITE AND RE-ENTER', statusText = 'DENIED') {
+    busy = true;
+    view.classList.add('err');
+    if (vrStatus) vrStatus.textContent = statusText;
+    Sound.error();
+    log(message, hint);
+    if (!reduce && form.animate) form.animate(
+      [0, -16, 14, -11, 9, -6, 3, 0].map(x => ({ transform: `translateX(${x}px)` })), { duration: 450 });
+    setTimeout(() => {
+      view.classList.remove('err');
+      if (vrStatus) vrStatus.textContent = 'STANDBY';
+      input.value = ''; render(); busy = false;
+    }, 1050);
+  }
+
+  function grant(used = 1, maxUses = CONFIG.maxUses) {
+    busy = true;
+    input.readOnly = true; input.blur();
+    $$('button', form).forEach(b => b.disabled = true);
+    $('.bypass').disabled = true;
+    view.classList.add('ok');
+    if (vrStatus) vrStatus.textContent = `USE ${used}/${maxUses}`;
+    $('.module-head span').textContent = `ACCESS UNIT // OPEN (${used}/${maxUses})`;
+    Sound.grant();
+    const message = 'ACCESS GRANTED // WELCOME TO TECHVERSE';
+    const hex = n => Array.from({ length: n }, () => rand('0123456789ABCDEF') + rand('0123456789ABCDEF')).join(' ');
+    const start = performance.now(), total = 1200;
+    const step = setInterval(() => {
+      const t = performance.now() - start;
+      if (t < 400) log(`&gt; VERIFYING TOKEN`, `0x ${hex(8)}`);
+      else if (t < 800) log(`&gt; DECRYPTING PAYLOAD`, `0x ${hex(8)}`);
+      else {
+        const n = Math.floor(clamp((t - 800) / (total - 800), 0, 1) * message.length);
+        const noise = message.slice(n).replace(/[^ ]/g, () => rand('0123456789ABCDEF'));
+        log(`&gt; RESOLVING`, message.slice(0, n) + noise);
+      }
+      if (t >= total) {
+        clearInterval(step);
+        const rem = Math.max(0, maxUses - used);
+        log(`&gt; TOKEN ACCEPTED // USE ${used} OF ${maxUses} (${rem} LEFT)`, message);
+        setTimeout(openDoors, reduce ? 200 : 500);
+      }
+    }, 45);
+  }
+
+  function openDoors() {
+    window.scrollTo(0, 0);
+    root.classList.add('opening', 'entered');
+    const finish = () => {
+      gate.remove();
+      root.classList.remove('locked', 'opening');
+      site.inert = false;
+      window.ScrollTrigger && ScrollTrigger.refresh();
+    };
+    document.dispatchEvent(new Event('tv:unlock'));
+    if (reduce) { finish(); return; }
+    const makeDoor = side => {
+      const door = document.createElement('div');
+      door.className = `door door-${side}`;
+      door.setAttribute('aria-hidden', 'true');
+      const copy = view.cloneNode(true);
+      const from = $$('canvas', view);
+      $$('canvas', copy).forEach((c, i) => {
+        c.width = from[i].width; c.height = from[i].height;
+        c.getContext('2d').drawImage(from[i], 0, 0);
+      });
+      door.appendChild(copy);
+      return door;
+    };
+    const top = makeDoor('top'), bottom = makeDoor('bot');
+    gate.append(top, bottom);
+    view.style.display = 'none';
+    gate.style.pointerEvents = 'none';
+    Sound.door();
+    top.getBoundingClientRect(); // commit start position
+    setTimeout(() => {
+      top.style.transform = 'translate3d(0,-102%,0)';
+      bottom.style.transform = 'translate3d(0,102%,0)';
+    }, 60);
+    setTimeout(finish, 1100);
+  }
+
+  $('.snd').addEventListener('click', e => {
+    const on = Sound.toggle();
+    e.currentTarget.textContent = on ? 'SND: ON' : 'SND: OFF';
+    e.currentTarget.setAttribute('aria-pressed', on);
+  });
+  const bypass = $('.bypass');
+  if (!CONFIG.showBypass) bypass.hidden = true;
+  bypass.addEventListener('click', () => {
+    if (busy) return;
+    const demo = CONFIG.codes.find(c => getUsage(c) < CONFIG.maxUses) || CONFIG.codes[0];
+    if (!demo) return;
+    input.value = demo; render();
+    setTimeout(submit, 320);
+  });
+  /* typing anywhere on the gate goes to the token field */
+  document.addEventListener('keydown', e => {
+    if (gate.isConnected && !busy && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.length === 1 && document.activeElement === document.body) input.focus();
+  });
+  if (finePointer) input.focus({ preventScroll: true });
+})();
+
+/* =========================================================
+   NEON CITY: skyline, local train, Gateway, stars, hexagons
+   ========================================================= */
+function neonCity(canvas, opt = {}) {
+  const o = Object.assign({ floor: 0, height: .4, stars: 60, hexes: 0, gateway: false, seed: 7 }, opt);
+  const host = canvas.parentElement;
+  const train = { x: 0, wait: 1.4, len: 0, speed: 330, coach: 148, n: 4 };
+  let layers = [], stars = [], hexes = [], gw = null, mx = .5, ex = .5, t = 0, cityH = 0;
+  const s = surface(canvas, build, 1.5);
+  if (finePointer) host.addEventListener('pointermove', e => { mx = e.clientX / innerWidth; });
+  const winColors = [ACCENT, LIME, MAGENTA, ACCENT, LIME];
+
+  function build() {
+    const { w, h, dpr } = s, rnd = seeded(o.seed);
+    const pick = () => winColors[Math.floor(rnd() * winColors.length)];
+    cityH = Math.min(h * o.height, 380);
+    const specs = [
+      { speed: 5,  par: 14, w: [34, 70],  hmax: .55, fill: '#070A24', edge: PURPLE,  a: .6,  lit: .14 },
+      { speed: 12, par: 30, w: [46, 96],  hmax: .78, fill: '#0A0C2E', edge: ACCENT,  a: .5,  lit: .2 },
+      { speed: 24, par: 56, w: [60, 130], hmax: 1,   fill: '#0B0E34', edge: MAGENTA, a: .85, lit: .26 }
+    ];
+    layers = specs.map(sp => {
+      const P = Math.max(Math.round(w + 240), 1100), H = Math.ceil(cityH * sp.hmax + 44);
+      const c = document.createElement('canvas'); c.width = Math.round(P * dpr); c.height = Math.round(H * dpr);
+      const g = c.getContext('2d'); g.scale(dpr, dpr);
+      const flick = [];
+      g.lineWidth = 1.5;
+      for (let x = 0; x < P;) {
+        const bw = Math.min(sp.w[0] + rnd() * (sp.w[1] - sp.w[0]), P - x);
+        const bh = cityH * sp.hmax * (.4 + .6 * rnd());
+        const top = H - bh;
+        g.fillStyle = sp.fill; g.fillRect(x, top, bw, bh);
+        g.strokeStyle = rgba(sp.edge, sp.a);
+        g.beginPath(); g.moveTo(x + .75, H); g.lineTo(x + .75, top + .75); g.lineTo(x + bw - .75, top + .75); g.lineTo(x + bw - .75, H); g.stroke();
+        const kind = rnd();
+        if (kind > .72) { // stepped crown
+          const cw = bw * .5, cx = x + bw * .25, ch = Math.min(26, bh * .16);
+          g.fillStyle = sp.fill; g.fillRect(cx, top - ch, cw, ch);
+          g.beginPath(); g.moveTo(cx + .75, top); g.lineTo(cx + .75, top - ch + .75); g.lineTo(cx + cw - .75, top - ch + .75); g.lineTo(cx + cw - .75, top); g.stroke();
+        } else if (kind < .2) { // antenna
+          const ax = x + bw / 2; g.beginPath(); g.moveTo(ax, top); g.lineTo(ax, top - 12 - rnd() * 20); g.stroke();
+        }
+        for (let wy = top + 8; wy < H - 10; wy += 12) for (let wx = x + 6; wx < x + bw - 8; wx += 9) {
+          const r = rnd();
+          if (r < sp.lit) { g.fillStyle = rgba(pick(), .3 + rnd() * .5); g.fillRect(wx, wy, 3, 5); }
+          else if (r > .985 && flick.length < 36) flick.push({ x: wx, y: wy, c: pick(), ph: rnd() * 6.28, sp: .8 + rnd() * 2 });
+        }
+        x += bw + (rnd() < .25 ? 5 + rnd() * 12 : 0);
+      }
+      return { c, P, H, flick, speed: sp.speed, par: sp.par, off: rnd() * P };
+    });
+    const small = w < 720;
+    stars = Array.from({ length: small ? Math.round(o.stars * .5) : o.stars }, () => ({
+      x: rnd() * w, y: rnd() * Math.max(10, h - cityH * .8), r: rnd() < .15 ? 2 : 1,
+      c: rnd() < .7 ? INK : rnd() < .5 ? ACCENT : MAGENTA, sp: .6 + rnd() * 2, ph: rnd() * 6.28
+    }));
+    hexes = Array.from({ length: small ? Math.min(o.hexes, 3) : o.hexes }, (_, i) => ({
+      x: rnd() * w, y: h * (.1 + rnd() * .45), r: 16 + rnd() * 34, rot: rnd() * 6.28, spin: (rnd() - .5) * .35,
+      c: i % 2 ? PURPLE : ACCENT, ph: rnd() * 6.28
+    }));
+    train.len = train.n * train.coach + (train.n - 1) * 6;
+    train.x = reduce ? w * .22 : -train.len - 20;
+    gw = o.gateway ? gateway(clamp(w * .24, 150, 300), dpr) : null;
+    if (reduce) draw(0);
+  }
+
+  /* Gateway of India style arch, drawn as a neon outline */
+  function gateway(W, dpr) {
+    const H = Math.round(W * .66), c = document.createElement('canvas');
+    c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+    const g = c.getContext('2d'); g.scale(dpr, dpr);
+    const edge = rgba(MAGENTA, .95), fill = '#0B0A2E', base = H - 8;
+    g.lineWidth = 2; g.lineJoin = 'miter';
+    const box = (x, y, bw, bh) => { g.fillStyle = fill; g.fillRect(x, y, bw, bh); g.strokeStyle = edge; g.strokeRect(x + .5, y + .5, bw - 1, bh - 1); };
+    box(0, base, W, 8);
+    const bx = W * .14, bw = W * .72, top = H * .34;
+    box(bx, top, bw, base - top);
+    for (let i = 0; i < 9; i++) box(bx + 2 + i * (bw - 4) / 9, top - 7, (bw - 4) / 9 - 3, 7);
+    [.08, .30, .62, .84].forEach(f => {
+      const tw = W * .08, tx = W * f, ty = H * .15;
+      box(tx, ty, tw, base - ty);
+      g.beginPath(); g.arc(tx + tw / 2, ty, tw / 2, Math.PI, 0); g.closePath(); g.fillStyle = fill; g.fill(); g.strokeStyle = edge; g.stroke();
+      g.beginPath(); g.moveTo(tx + tw / 2, ty - tw / 2); g.lineTo(tx + tw / 2, ty - tw / 2 - 10); g.stroke();
+    });
+    const cx = W / 2, r = W * .13, ay = H * .62;
+    const arch = (x, rr, y0, glow) => {
+      g.beginPath(); g.moveTo(x - rr, base); g.lineTo(x - rr, y0); g.arc(x, y0, rr, Math.PI, 0); g.lineTo(x + rr, base); g.closePath();
+      g.fillStyle = glow ? '#05061A' : '#080925'; g.fill(); g.strokeStyle = glow ? rgba(LIME, .9) : edge; g.stroke();
+    };
+    arch(cx, r, ay, true);
+    arch(W * .24, W * .045, H * .66, false); arch(W * .76, W * .045, H * .66, false);
+    gw = null;
+    return { c, W, H, glow: { cx, r, ay, base } };
+  }
+
+  function drawTrain(ctx, w, baseY, sec) {
+    if (!reduce) {
+      if (train.wait > 0) train.wait -= sec;
+      else { train.x += train.speed * sec; if (train.x > w + 30) { train.x = -train.len - 30; train.wait = 3.5 + Math.random() * 4; } }
+    }
+    ctx.fillStyle = rgba(MAGENTA, .75); ctx.fillRect(0, baseY - 3, w, 2);
+    if (train.x > w || train.x + train.len < -100) return;
+    const bodyH = 24, y = baseY - bodyH - 3;
+    for (let i = 0; i < train.n; i++) {
+      const x = train.x + i * (train.coach + 6);
+      ctx.fillStyle = '#0B0E34'; ctx.fillRect(x, y, train.coach, bodyH);
+      ctx.fillStyle = rgba(ACCENT, .95); ctx.fillRect(x, y, train.coach, 2);
+      ctx.fillStyle = rgba(MAGENTA, .85); ctx.fillRect(x, y + bodyH - 2, train.coach, 2);
+      ctx.fillStyle = rgba(LIME, .9);
+      for (let k = 0; k < 5; k++) ctx.fillRect(x + 12 + k * 28, y + 7, 18, 8);
+    }
+    const fx = train.x + train.len;
+    ctx.fillStyle = rgba(LIME, .2); ctx.beginPath(); ctx.arc(fx, y + 14, 20, 0, 6.283); ctx.fill();
+    ctx.fillStyle = rgba(LIME, .95); ctx.fillRect(fx - 4, y + 10, 5, 6);
+    ctx.fillStyle = rgba(ACCENT, .4);
+    for (let k = 0; k < 3; k++) ctx.fillRect(train.x - 90 - k * 20, y + 6 + k * 7, 80, 1.5);
+  }
+
+  function draw(dt) {
+    const { ctx, w, h } = s; if (!w || !layers.length) return;
+    const sec = dt / 1000; t += sec; ex += (mx - ex) * .05;
+    ctx.clearRect(0, 0, w, h);
+    stars.forEach(st => { ctx.globalAlpha = .25 + .6 * (.5 + .5 * Math.sin(t * st.sp + st.ph)); ctx.fillStyle = st.c; ctx.fillRect(st.x, st.y, st.r, st.r); });
+    ctx.lineWidth = 1.5;
+    hexes.forEach(hx => {
+      hx.rot += hx.spin * sec;
+      const cy = hx.y + Math.sin(t * .6 + hx.ph) * 8;
+      ctx.globalAlpha = .3; ctx.strokeStyle = hx.c; ctx.beginPath();
+      for (let i = 0; i < 6; i++) { const a = hx.rot + i * Math.PI / 3; ctx[i ? 'lineTo' : 'moveTo'](hx.x + Math.cos(a) * hx.r, cy + Math.sin(a) * hx.r); }
+      ctx.closePath(); ctx.stroke();
+    });
+    ctx.globalAlpha = 1;
+    const baseY = h - o.floor;
+    layers.forEach(L => {
+      L.off = (L.off + sec * L.speed) % L.P;
+      const sh = (((L.off + (ex - .5) * L.par) % L.P) + L.P) % L.P, y = baseY - L.H;
+      ctx.drawImage(L.c, -sh, y, L.P, L.H); ctx.drawImage(L.c, L.P - sh, y, L.P, L.H);
+      L.flick.forEach(f => {
+        const sx = (((f.x - sh) % L.P) + L.P) % L.P; if (sx > w) return;
+        const a = Math.sin(t * f.sp + f.ph); if (a < .25) return;
+        ctx.globalAlpha = a * .9; ctx.fillStyle = f.c; ctx.fillRect(sx, y + f.y, 3, 5);
+      });
+    });
+    ctx.globalAlpha = 1;
+    if (gw) {
+      const gx = w - gw.W - w * .06, gy = baseY - gw.H;
+      ctx.drawImage(gw.c, gx, gy, gw.W, gw.H);
+      const G = gw.glow;
+      ctx.globalAlpha = .25 + .2 * (.5 + .5 * Math.sin(t * 2));
+      ctx.fillStyle = LIME; ctx.beginPath();
+      ctx.moveTo(gx + G.cx - G.r + 3, gy + G.base); ctx.lineTo(gx + G.cx - G.r + 3, gy + G.ay);
+      ctx.arc(gx + G.cx, gy + G.ay, G.r - 3, Math.PI, 0); ctx.lineTo(gx + G.cx + G.r - 3, gy + G.base); ctx.closePath(); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    drawTrain(ctx, w, baseY, sec);
+  }
+  if (!reduce) Loop.add(canvas, draw);
+}
+
+/* =========================================================
+   HERO: title, circuits, pass tilt, ticker
+   ========================================================= */
+const title = $('.title');
+const words = $$('.word', title);
+words.forEach(w => { w.innerHTML = [...w.dataset.text].map(c => `<span class="ch">${c}</span>`).join(''); });
+function fitTitle() {
+  const stacked = window.innerWidth < 720;
+  title.classList.toggle('stacked', stacked);
+  title.style.fontSize = '100px';
+  const need = (stacked ? words[0].offsetWidth : words[0].offsetWidth + words[1].offsetWidth + 20) + 26;
+  title.style.fontSize = Math.min(250, 99 * (title.clientWidth - 22) / need) + 'px';
+}
+fitTitle();
+document.fonts && document.fonts.ready.then(() => { fitTitle(); window.ScrollTrigger && ScrollTrigger.refresh(); });
+window.addEventListener('resize', fitTitle);
+
+{ /* mirrored circuit on the right edge */
+  const l = $('.circuit-l'), r = l.cloneNode(true);
+  r.classList.replace('circuit-l', 'circuit-r'); l.after(r);
+}
+neonCity($('.hero-canvas'), { floor: 20, height: .36, stars: 80, hexes: 6, seed: 7 });
+neonCity($('.city canvas'), { floor: 0, height: .8, stars: 0, hexes: 0, gateway: true, seed: 21 });
+
+function idNumber(text) {
+  let h = 2166136261;
+  for (const ch of text) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  return 1000 + (h % 9000);
+}
+function bars(seed) { // decorative stripe pattern, not a scannable code
+  let n = seed * 7919 + 17, y = 0; const out = [];
+  while (y < 100) {
+    n = (n * 48271) % 2147483647;
+    const t = 1 + (n % 4) * .8;
+    out.push([y, Math.min(t, 100 - y)]);
+    y += t + 1 + ((n >> 5) % 3) * .7;
+  }
+  return out;
+}
+const drawBarcode = n => { $('.barcode').innerHTML = bars(n).map(([y, t]) => `<rect x="0" y="${y}" width="60" height="${t}"/>`).join(''); };
+drawBarcode(8842);
+
+(function passTilt() {
+  const stage = $('.pass-stage'), pass = $('.pass');
+  if (reduce) return;
+  let tx = 0, ty = 0, x = 0, y = 0, active = false;
+  stage.addEventListener('pointermove', e => {
+    const r = stage.getBoundingClientRect();
+    tx = clamp((e.clientX - r.left) / r.width - .5, -.5, .5);
+    ty = clamp((e.clientY - r.top) / r.height - .5, -.5, .5);
+    active = true;
+  });
+  stage.addEventListener('pointerleave', () => { active = false; tx = ty = 0; });
+  Loop.add(pass, (dt, t) => {
+    const idleX = active ? 0 : Math.sin(t / 2200) * .12;
+    x += (tx + idleX - x) * .09; y += (ty - y) * .09;
+    pass.style.setProperty('--ry', `${(x * 18).toFixed(2)}deg`);
+    pass.style.setProperty('--rx', `${(-y * 16).toFixed(2)}deg`);
+    pass.style.setProperty('--px', x.toFixed(3));
+    pass.style.setProperty('--py', y.toFixed(3));
+    pass.style.setProperty('--fx', `${50 - x * 130}%`);
+    pass.style.setProperty('--fy', `${50 - y * 130}%`);
+    pass.style.setProperty('--fo', active ? '1' : '.45');
+  });
+})();
+
+(function ticker() {
+  const names = ['VR Room', 'Treasure Hunt', 'Tech Quiz', 'Tech Charades', 'Prompt Battle', 'UI/Logo Design', 'Guess From Emoji', 'Detective Decoder', 'QWERTY Keyboard Assemble', 'Innovation Expo'];
+  const run = names.map(n => `<span>${n}</span>`).join('');
+  $('.ticker-track').innerHTML = run + run;
+})();
+
+/* =========================================================
+   BENTO CARD EFFECTS
+   ========================================================= */
+const FX = {};
+
+FX.vr = card => {
+  const canvas = $('canvas', card);
+  const s = surface(canvas, () => draw(0));
+  let on = false, a = .6, px = 0, py = 0, tx = 0, ty = 0, energy = 0;
+  card.addEventListener('pointermove', e => {
+    const r = canvas.getBoundingClientRect();
+    tx = (e.clientX - r.left) / r.width - .5; ty = (e.clientY - r.top) / r.height - .5;
+  });
+  const rot = ([x, y, z], rx, ry, rz) => {
+    let c = Math.cos(rx), n = Math.sin(rx); [y, z] = [y * c - z * n, y * n + z * c];
+    c = Math.cos(ry); n = Math.sin(ry); [x, z] = [x * c + z * n, -x * n + z * c];
+    c = Math.cos(rz); n = Math.sin(rz); [x, y] = [x * c - y * n, x * n + y * c];
+    return [x, y, z];
+  };
+  function draw(dt) {
+    const { ctx, w, h } = s; if (!w) return;
+    energy += ((on ? 1 : 0) - energy) * .06;
+    a += dt * (.00025 + energy * .0009);
+    px += (tx - px) * .07; py += (ty - py) * .07;
+    const cx = w / 2, cy = h / 2, R = Math.min(w * .27, h * .34), col = on ? ACCENT : DIM;
+    const proj = p => { const f = 3.2 / (3.2 + p[2]); return [cx + p[0] * R * f, cy + p[1] * R * f]; };
+    const path = (pts, color, alpha) => {
+      ctx.strokeStyle = color; ctx.globalAlpha = alpha; ctx.beginPath();
+      pts.forEach((p, i) => { const [x, y] = proj(p); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+      ctx.stroke();
+    };
+    ctx.clearRect(0, 0, w, h); ctx.lineWidth = 1;
+
+    const roll = px * .5 + Math.sin(a * .7) * .08;
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(roll); ctx.translate(0, -py * 90);
+    ctx.strokeStyle = on ? MAGENTA : LINE; ctx.globalAlpha = on ? .55 : .8; ctx.beginPath();
+    for (let i = -10; i <= 10; i++) { ctx.moveTo(i * 8, 14); ctx.lineTo(i * w * .16, h); }
+    for (let k = 1; k <= 8; k++) { const y = 14 + Math.pow(k / 8, 2) * h * .6; ctx.moveTo(-w, y); ctx.lineTo(w, y); }
+    ctx.moveTo(-w, 0); ctx.lineTo(w, 0); ctx.stroke(); ctx.restore();
+
+    const ring = (r, plane) => Array.from({ length: 73 }, (_, i) => {
+      const t = i / 72 * Math.PI * 2, c = Math.cos(t) * r, n = Math.sin(t) * r;
+      return plane === 0 ? [c, n, 0] : plane === 1 ? [c, 0, n] : [0, c, n];
+    });
+    path(ring(1.08, 0).map(p => rot(p, py * .8 + Math.sin(a) * .5, px * 1.2 + a * .4, 0)), col, .9);
+    path(ring(.92, 1).map(p => rot(p, a * 1.1 + py, px, a * .3)), LIME, .4 + energy * .55);
+    path(ring(.76, 2).map(p => rot(p, px, a * 1.5 + px, a * .6 + py)), MAGENTA, .5 + energy * .4);
+
+    const v = [[.4,0,0],[-.4,0,0],[0,.4,0],[0,-.4,0],[0,0,.4],[0,0,-.4]].map(p => rot(p, a * .9 + py, a * 1.3 + px, 0));
+    [[0,2,1,3,0],[0,4,1,5,0],[2,4,3,5,2]].forEach(f => path(f.map(i => v[i]), col, .9));
+
+    ctx.globalAlpha = 1; ctx.strokeStyle = col; ctx.beginPath();
+    const m = R * 1.28;
+    [[-1,0],[1,0],[0,-1],[0,1]].forEach(([x, y]) => { ctx.moveTo(cx + x * R * .18, cy + y * R * .18); ctx.lineTo(cx + x * R * .34, cy + y * R * .34); ctx.moveTo(cx + x * m, cy + y * m); ctx.lineTo(cx + x * (m + 14), cy + y * (m + 14)); });
+    [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([x, y]) => { const bx = cx + x * R * 1.2, by = cy + y * R * 1.05; ctx.moveTo(bx - x * 18, by); ctx.lineTo(bx, by); ctx.lineTo(bx, by - y * 18); });
+    ctx.stroke();
+
+    ctx.fillStyle = DIM; ctx.font = '500 10px "JetBrains Mono", monospace';
+    const deg = x => (x >= 0 ? '+' : '-') + Math.abs(x).toFixed(1).padStart(5, '0');
+    ctx.fillText(`PITCH ${deg(py * 60)}`, 14, 22);
+    ctx.fillText(`YAW   ${deg(px * 90)}`, 14, 37);
+    ctx.fillText(`ROLL  ${deg(roll * 57.3)}`, 14, 52);
+    ctx.textAlign = 'right'; ctx.fillStyle = on ? LIME : DIM;
+    ctx.fillText(on ? 'TRACKING' : 'STANDBY', w - 22, 22); ctx.textAlign = 'left';
+  }
+  if (!reduce) Loop.add(canvas, draw);
+  return v => { on = v; if (!v) tx = ty = 0; if (reduce) draw(0); };
+};
+
+FX.maze = card => {
+  const canvas = $('canvas', card);
+  let cols, rows, size, ox, oy, links, order, route, on = false, t = 0;
+  const s = surface(canvas, () => { build(); draw(0); });
+  function build() {
+    size = 20; cols = Math.max(6, Math.floor((s.w - 24) / size)); rows = Math.max(4, Math.floor((s.h - 24) / size));
+    ox = (s.w - cols * size) / 2; oy = (s.h - rows * size) / 2;
+    const total = cols * rows;
+    links = Array.from({ length: total }, () => []);
+    const near = i => {
+      const x = i % cols, y = Math.floor(i / cols), o = [];
+      if (x > 0) o.push(i - 1); if (x < cols - 1) o.push(i + 1);
+      if (y > 0) o.push(i - cols); if (y < rows - 1) o.push(i + cols);
+      return o;
+    };
+    const seen = new Set([0]), stack = [0];
+    while (stack.length) {
+      const cur = stack[stack.length - 1], open = near(cur).filter(n => !seen.has(n));
+      if (!open.length) { stack.pop(); continue; }
+      const next = open[Math.floor(Math.random() * open.length)];
+      links[cur].push(next); links[next].push(cur); seen.add(next); stack.push(next);
+    }
+    const from = new Map([[0, -1]]); order = [0];
+    for (let i = 0; i < order.length; i++) for (const n of links[order[i]]) if (!from.has(n)) { from.set(n, order[i]); order.push(n); }
+    route = []; for (let c = total - 1; c !== -1; c = from.get(c)) route.unshift(c);
+  }
+  const at = i => [ox + (i % cols) * size, oy + Math.floor(i / cols) * size];
+  function draw(dt) {
+    const { ctx, w, h } = s; if (!w || !links) return;
+    if (on) t += dt;
+    ctx.clearRect(0, 0, w, h);
+    const explore = reduce && on ? 1 : clamp(t / 1100, 0, 1), solve = reduce && on ? 1 : clamp((t - 1100) / 800, 0, 1);
+    if (on) {
+      ctx.fillStyle = rgba(MAGENTA, .16);
+      order.slice(0, Math.floor(explore * order.length)).forEach(i => { const [x, y] = at(i); ctx.fillRect(x + 3, y + 3, size - 6, size - 6); });
+    }
+    ctx.strokeStyle = on ? rgba(PURPLE, .95) : LINE; ctx.lineWidth = 1; ctx.beginPath();
+    for (let i = 0; i < cols * rows; i++) {
+      const [x, y] = at(i), cx = i % cols, cy = Math.floor(i / cols);
+      if (cx === cols - 1 || !links[i].includes(i + 1)) { ctx.moveTo(x + size, y); ctx.lineTo(x + size, y + size); }
+      if (cy === rows - 1 || !links[i].includes(i + cols)) { ctx.moveTo(x, y + size); ctx.lineTo(x + size, y + size); }
+      if (cx === 0) { ctx.moveTo(x, y); ctx.lineTo(x, y + size); }
+      if (cy === 0) { ctx.moveTo(x, y); ctx.lineTo(x + size, y); }
+    }
+    ctx.stroke();
+    if (on && solve > 0) {
+      ctx.strokeStyle = LIME; ctx.lineWidth = 3; ctx.beginPath();
+      route.slice(0, Math.max(1, Math.ceil(solve * route.length))).forEach((i, k) => { const [x, y] = at(i); k ? ctx.lineTo(x + size / 2, y + size / 2) : ctx.moveTo(x + size / 2, y + size / 2); });
+      ctx.stroke();
+    }
+    const [sx, sy] = at(0), [ex, ey] = at(cols * rows - 1);
+    ctx.fillStyle = ACCENT; ctx.fillRect(sx + 6, sy + 6, size - 12, size - 12);
+    ctx.strokeStyle = LIME; ctx.lineWidth = 3; ctx.beginPath();
+    ctx.moveTo(ex + 5, ey + 5); ctx.lineTo(ex + size - 5, ey + size - 5); ctx.moveTo(ex + size - 5, ey + 5); ctx.lineTo(ex + 5, ey + size - 5); ctx.stroke();
+  }
+  Loop.add(canvas, draw);
+  return v => { on = v; t = 0; };
+};
+
+FX.decoder = card => {
+  const track = $('.diff-track', card);
+  const shift = (text, n) => text.replace(/[A-Z]/g, c => String.fromCharCode((c.charCodeAt(0) - 65 + n) % 26 + 65));
+  const phrases = ['TECHVERSE 2026', 'DECODE THE CLUE', 'FOLLOW THE SIGNAL', 'TRUST THE PATTERN', 'ONE KEY OPENS ALL', 'READ BETWEEN THE LINES'];
+  const lines = [];
+  phrases.forEach((plain, i) => {
+    const n = 3 + i * 4;
+    lines.push(['hd', `@@ cipher_${String(i + 1).padStart(2, '0')}.log  shift=${n} @@`]);
+    lines.push(['del', `-  ${shift(plain, n)}`]);
+    lines.push(['add', `+  ${plain}`]);
+    lines.push(['', '']);
+  });
+  const paint = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\d+/g, m => `<span class="n">${m}</span>`);
+  const html = lines.map(([cls, text]) => `<div class="${cls}">${paint(text) || ' '}</div>`).join('');
+  track.innerHTML = html + html;
+  let offset = 0, on = false;
+  if (!reduce) Loop.add(track.parentElement, dt => {
+    offset += dt * (on ? .055 : .014);
+    const half = track.offsetHeight / 2;
+    if (offset >= half) offset -= half;
+    track.style.transform = `translate3d(0,${-offset}px,0)`;
+  });
+  return v => { on = v; };
+};
+
+FX.prompt = card => {
+  const input = $('.term-in span', card), out = $('.term-out', card), meta = $('.term-meta', card);
+  const pairs = [
+    ['Explain recursion in one line.', 'A function that solves a problem by calling itself on a smaller piece until a base case stops it.'],
+    ['Describe TECHVERSE like a launch log.', 'T-minus zero. Campus online. Nine events armed. Contingents cleared for entry.'],
+    ['Turn "fix my code" into a better prompt.', 'Share the error, the input, the expected output, and what you already tried.']
+  ];
+  let p = 0, i = 0, phase = 0, wait = 0, tokens = [], on = false;
+  const reset = () => { input.textContent = ''; out.textContent = ''; meta.textContent = 'tokens: 0'; i = 0; phase = 0; };
+  if (reduce) { input.textContent = pairs[0][0]; out.textContent = pairs[0][1]; meta.textContent = ''; return () => {}; }
+  Loop.add(out.parentElement, dt => {
+    wait -= dt * (on ? 2.2 : 1);
+    if (wait > 0) return;
+    const [q, a] = pairs[p];
+    if (phase === 0) {
+      input.textContent = q.slice(0, ++i); wait = 55;
+      if (i >= q.length) { phase = 1; i = 0; wait = 450; tokens = a.match(/\s*[^\s]{1,6}/g); }
+    } else if (phase === 1) {
+      const span = document.createElement('span');
+      span.className = 'tok'; span.textContent = tokens[i++]; out.appendChild(span);
+      meta.textContent = `tokens: ${i}`; wait = 90;
+      if (i >= tokens.length) { phase = 2; wait = 2600; }
+    } else { p = (p + 1) % pairs.length; reset(); wait = 300; }
+  });
+  return v => { on = v; };
+};
+
+FX.pixel = () => () => {}; // driven entirely by CSS on .card.on
+FX.quiz = FX.charades = FX.emoji = FX.pixel;
+
+FX.keys = card => {
+  const svg = $('.keys-svg', card), U = 40, H = .36;
+  const P = (x, y, z) => [(x - y) * .866 * U, (x + y) * .5 * U - z * U];
+  const poly = (cls, pts) => `<polygon class="${cls}" points="${pts.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ')}"/>`;
+  const keys = [];
+  [['QWERTYUIOP', 0], ['ASDFGHJKL', .3], ['ZXCVBNM', .8]].forEach(([row, off], y) => [...row].forEach((ch, i) => keys.push({ ch, x: off + i, y, w: .9 })));
+  keys.push({ ch: '', x: 2.2, y: 3, w: 4.9 });
+  keys.sort((a, b) => (a.x + a.y) - (b.x + b.y));
+  const plate = (() => {
+    const a = -.25, b = 10.25, c = -.25, d = 4.15;
+    return `<g fill="#090B24" stroke="${LINE}">${poly('', [P(a,c,0), P(b,c,0), P(b,d,0), P(a,d,0)])}${poly('', [P(a,d,0), P(b,d,0), P(b,d,-.2), P(a,d,-.2)])}${poly('', [P(b,c,0), P(b,d,0), P(b,d,-.2), P(b,c,-.2)])}</g>`;
+  })();
+  const TECH = 'TECH';
+  svg.innerHTML = plate + keys.map((k, n) => {
+    const { x, y, w, ch } = k, d = .9, i = .1;
+    const top = [P(x + i, y + i, H), P(x + w - i, y + i, H), P(x + w - i, y + d - i, H), P(x + i, y + d - i, H)];
+    const left = [P(x, y + d, 0), P(x + w, y + d, 0), top[2], top[3]];
+    const right = [P(x + w, y, 0), P(x + w, y + d, 0), top[2], top[1]];
+    const [cx, cy] = P(x + w / 2, y + d / 2, H);
+    const dx = ((n * 37) % 29) - 14 + (x - 5) * 5, dy = -(16 + (n * 53) % 48);
+    return `<g class="key${ch && TECH.includes(ch) ? ' hi' : ''}" style="--dx:${dx}px;--dy:${dy}px;transition-delay:${((x + y) * 28) | 0}ms">${poly('left', left)}${poly('right', right)}${poly('top', top)}<text transform="matrix(.866 .5 -.866 .5 ${cx.toFixed(1)} ${cy.toFixed(1)})">${ch}</text></g>`;
+  }).join('');
+  return () => {};
+};
+
+(function bento() {
+  const cards = $$('.card');
+  const toggles = new Map(cards.map(c => [c, FX[c.dataset.fx](c)]));
+  const set = (card, on) => { card.classList.toggle('on', on); toggles.get(card)(on); };
+  const io = finePointer ? null : new IntersectionObserver(es => es.forEach(e => set(e.target, e.intersectionRatio > .6)), { threshold: [0, .6, .65] });
+  cards.forEach(card => {
+    if (io) io.observe(card);
+    else {
+      card.addEventListener('pointerenter', () => set(card, true));
+      card.addEventListener('pointerleave', () => set(card, false));
+    }
+    card.addEventListener('focus', () => set(card, true));
+    card.addEventListener('blur', () => set(card, false));
+  });
+})();
+
+/* =========================================================
+   INTERACTIVE LAB: scroll-driven IT story with three hands-on stages
+   01 PACK   scroll assembles a packet (real 16-bit checksum)
+   02 ROUTE  tap nodes to route a packet, compared to Dijkstra's shortest path
+   03 DECODE drag a cipher wheel to crack a Caesar-shifted message
+   ========================================================= */
+(function storyModule() {
+  const sec = $('.story'), track = $('.story-track'), stick = $('.story-stick'), stage = $('.stage');
+  const layers = $$('.lyr', stage), beatEls = $$('.beat', sec), rail = $$('.rail button', sec);
+  const hudName = $('.hud-name', stage), canvas = $('canvas.fx', stage);
+  const BEAT_AT = [0, .30, .66], NAMES = ['PACKET', 'ROUTE', 'DECODE'], JUMP = [.02, .34, .70];
+  const done = [false, false, false], mqManual = matchMedia('(max-height:560px)');
+  const BIT_COL = [ACCENT, MAGENTA, LIME];
+  let beat = -1, p = 0, lp = 0, manualBeat = 0, queued = false, manual = false, barTop = 57;
+
+  const chip = (i, text, ok) => { const c = $('.chip', beatEls[i]); c.textContent = text; c.classList.toggle('done', !!ok); };
+  const markDone = i => { done[i] = true; rail[i].classList.add('done'); };
+  function show(i) {
+    beat = i;
+    layers.forEach((l, k) => l.classList.toggle('on', k === i));
+    beatEls.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-hidden', String(k !== i)); });
+    rail.forEach((b, k) => k === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
+    hudName.innerHTML = `<b>STAGE 0${i + 1}</b> // ${NAMES[i]}`;
+  }
+
+  /* ---------- stage 1: packet ---------- */
+  const pk = $('.pk', stage), pkInfo = $('.pk-info', stage), blocks = $$('.blk', pk);
+  const PAY = 'GET /techverse26';
+  const bytes = [...PAY].map(c => c.charCodeAt(0));
+  const hexOf = a => a.map(b => b.toString(16).toUpperCase().padStart(2, '0')).join(' ');
+  let sum = 0;
+  for (let i = 0; i < bytes.length; i += 2) sum += (bytes[i] << 8) | bytes[i + 1];
+  while (sum > 0xffff) sum = (sum & 0xffff) + (sum >> 16);
+  const checksum = '0x' + ((~sum) & 0xffff).toString(16).toUpperCase().padStart(4, '0');
+  const TEXT = [
+    'SRC  CLIENT\nDST  SERVER\nSEQ  0001\nTTL  64',
+    `${hexOf(bytes.slice(0, 8))}\n${hexOf(bytes.slice(8))}\n"${PAY}"`,
+    `${checksum}\n16-BIT SUM`
+  ];
+  const INFO = [
+    'HEADER: who sent it, where it must go, and a sequence number so the pieces can be put back in order.',
+    'PAYLOAD: the data itself. Here it is a web request, shown as bytes in hex and as text.',
+    'CHECKSUM: a 16-bit sum worked out from the payload. If a bit flips on the way, the sums stop matching.'
+  ];
+  const HEXC = '0123456789ABCDEF';
+  const spans = blocks.map(b => {
+    const v = $('.blk-v', b); v.innerHTML = '<span class="r"></span><span class="u"></span>';
+    return [v.firstChild, v.lastChild];
+  });
+  const seen = [-1, -1, -1];
+  let sealed = false;
+  function revealPacket() {
+    const q = clamp(lp / .8, 0, 1);
+    const f = [clamp(q / .34, 0, 1), clamp((q - .25) / .45, 0, 1), clamp((q - .68) / .32, 0, 1)];
+    f.forEach((v, i) => {
+      const full = TEXT[i], n = Math.round(v * full.length);
+      if (n === seen[i]) return;
+      seen[i] = n;
+      spans[i][0].textContent = full.slice(0, n);
+      spans[i][1].textContent = full.slice(n).replace(/[^\s]/g, (c, k) => HEXC[(k * 5 + n) % 16]);
+      blocks[i].style.setProperty('--f', v.toFixed(3));
+    });
+    const s = lp >= .88;
+    if (s !== sealed) {
+      sealed = s; pk.classList.toggle('sealed', s);
+      if (s) { chip(0, 'Sealed // tap a block', true); markDone(0); }
+      else chip(0, 'Scroll to build', false);
+    }
+  }
+  blocks.forEach((b, i) => {
+    const on = () => { pkInfo.textContent = INFO[i]; blocks.forEach(x => x.classList.toggle('sel', x === b)); };
+    b.addEventListener('pointerenter', on); b.addEventListener('focus', on); b.addEventListener('click', on);
+  });
+
+  /* ---------- background: binary rain + converging bits ---------- */
+  const mouse = { x: -999, y: -999 };
+  stage.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+  stage.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
+  const rnd = seeded(5), CH = '0110100110ABCDEF', LH = 16;
+  let cols = [], bitsOn = 1, drawNow = () => {};
+  const bitList = Array.from({ length: 54 }, (_, i) => ({ b: i < 10 ? 0 : i < 40 ? 1 : 2, side: rnd(), a: rnd(), tx: .08 + rnd() * .84, ty: .12 + rnd() * .76, d: rnd() * .45 }));
+  const s = surface(canvas, ({ w, h }) => {
+    const gap = 18, n = Math.max(6, Math.floor(w / gap));
+    cols = Array.from({ length: n }, (_, i) => ({ x: i * gap + gap / 2, y: rnd() * h, v: 28 + rnd() * 70, len: 6 + Math.floor(rnd() * 10), seed: Math.floor(rnd() * 97) }));
+    drawNow();
+  }, 1.5);
+  function draw(dt, t) {
+    const { ctx, w, h } = s; if (!w) return;
+    const dts = dt / 1000;
+    ctx.clearRect(0, 0, w, h);
+    ctx.font = '500 13px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+    const head = BIT_COL[Math.max(0, beat)], tick = Math.floor((t || 0) / 180);
+    for (const c of cols) {
+      if (!reduce && dt) { c.y += c.v * dts; if (c.y - c.len * LH > h + 20) { c.y = -rnd() * h * .4; c.v = 28 + rnd() * 70; } }
+      const dx = c.x - mouse.x, dy = c.y - mouse.y, dd = Math.hypot(dx, dy);
+      const boost = dd < 120 ? 1 - dd / 120 : 0, ox = dd ? dx / dd * boost * 14 : 0;
+      for (let k = 0; k < c.len; k++) {
+        const y = c.y - k * LH; if (y < -LH || y > h + LH) continue;
+        ctx.fillStyle = k === 0 ? rgba(head, .5 + boost * .4) : `rgba(154,34,216,${((1 - k / c.len) * (.16 + boost * .5)).toFixed(3)})`;
+        ctx.fillText(CH[(c.seed + k * 7 + tick + k) % CH.length], c.x + ox, y);
+      }
+    }
+    /* bits converge on the packet blocks while it is being built */
+    bitsOn += ((beat === 0 ? 1 : 0) - bitsOn) * Math.min(1, dt * .008 || 1);
+    if (bitsOn > .02) {
+      const cr = canvas.getBoundingClientRect(), rects = blocks.map(b => { const r = b.getBoundingClientRect(); return { x: r.left - cr.left, y: r.top - cr.top, w: r.width, h: r.height }; });
+      const q = clamp(lp / .8, 0, 1);
+      bitList.forEach(bt => {
+        const e = clamp((q * 1.5 - bt.d) / .9, 0, 1), k = e * e * (3 - 2 * e), R = rects[bt.b];
+        const sx = bt.side < .25 ? -10 : bt.side < .5 ? w + 10 : bt.a * w, sy = bt.side < .5 ? bt.a * h : bt.side < .75 ? -10 : h + 10;
+        const tx = R.x + bt.tx * R.w, ty = R.y + bt.ty * R.h;
+        ctx.globalAlpha = bitsOn * (k < 1 ? .95 : .3);
+        ctx.fillStyle = BIT_COL[bt.b];
+        ctx.fillRect(sx + (tx - sx) * k - 2.5, sy + (ty - sy) * k - 2.5, 5, 5);
+      });
+      ctx.globalAlpha = 1;
+    }
+  }
+  drawNow = () => { if (reduce) draw(0, 0); };
+  if (!reduce) Loop.add(canvas, draw);
+
+  /* ---------- stage 2: route a packet ---------- */
+  const svg = $('.net', stage), nMsg = $('.net-msg', stage), nHops = $('.n-hops', stage), nMs = $('.n-ms', stage);
+  const bUndo = $('.n-undo', stage), bReset = $('.n-reset', stage), bBest = $('.n-best', stage);
+  const N = {
+    C: { x: 50, y: 170, l: 'CLIENT' }, R1: { x: 170, y: 80, l: 'R1' }, R2: { x: 170, y: 260, l: 'R2' },
+    R3: { x: 300, y: 170, l: 'R3' }, R4: { x: 300, y: 44, l: 'R4' }, R5: { x: 300, y: 296, l: 'R5' },
+    R6: { x: 430, y: 88, l: 'R6' }, R7: { x: 430, y: 252, l: 'R7' }, S: { x: 590, y: 170, l: 'SERVER' }
+  };
+  const E = [['C', 'R1', 8], ['C', 'R2', 5], ['R1', 'R4', 6], ['R1', 'R3', 4], ['R2', 'R3', 7], ['R2', 'R5', 6], ['R4', 'R6', 9],
+             ['R3', 'R6', 5], ['R3', 'R7', 6], ['R5', 'R7', 5], ['R6', 'S', 7], ['R7', 'S', 4], ['R6', 'R7', 3]];
+  const adj = {}; Object.keys(N).forEach(k => { adj[k] = {}; });
+  E.forEach(([a, b, w]) => { adj[a][b] = w; adj[b][a] = w; });
+  const ek = (a, b) => [a, b].sort().join('-');
+  function dijkstra() {
+    const dist = {}, prev = {}, todo = new Set(Object.keys(N));
+    todo.forEach(k => { dist[k] = Infinity; }); dist.C = 0;
+    while (todo.size) {
+      let u = null; todo.forEach(k => { if (u === null || dist[k] < dist[u]) u = k; });
+      todo.delete(u); if (u === 'S') break;
+      for (const v in adj[u]) { const alt = dist[u] + adj[u][v]; if (alt < dist[v]) { dist[v] = alt; prev[v] = u; } }
+    }
+    const path = ['S']; while (path[0] !== 'C') path.unshift(prev[path[0]]);
+    return { ms: dist.S, path };
+  }
+  const BEST = dijkstra();
+  let path = ['C'], ms = 0, busy = false, solved = false, bestShown = false, portrait = null, small = false, ns = 1, pkt = { x: 0, y: 0 };
+  const place = id => portrait ? { x: 50 + (N[id].y - 40), y: 36 + (N[id].x - 50) * (small ? .62 : .75) } : N[id];
+  const say = (text, ok) => { nMsg.textContent = text; nMsg.classList.toggle('ok', !!ok); };
+  const setPkt = (x, y) => { pkt = { x, y }; const g = $('.pkt-g', svg); if (g) g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${ns})`); };
+
+  function build(pt, sm) {
+    portrait = pt; small = pt && sm; ns = small ? 1.3 : 1;
+    svg.classList.toggle('sm', small);
+    svg.setAttribute('viewBox', pt ? (small ? '0 0 360 420' : '0 0 360 480') : '0 0 640 340');
+    let h = '';
+    E.forEach(([a, b]) => { const A = place(a), B = place(b); h += `<line class="ed" data-e="${ek(a, b)}" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}"/>`; });
+    E.forEach(([a, b, w]) => { const A = place(a), B = place(b); h += `<text class="ew" x="${(A.x + B.x) / 2}" y="${(A.y + B.y) / 2}">${w}</text>`; });
+    Object.keys(N).forEach(id => {
+      const P = place(id), big = id === 'C' || id === 'S';
+      const shape = big ? 'M-26 -9L-19 -16H19L26 -9V9L19 16H-19L-26 9Z' : 'M-14 -7L-7 -14H7L14 -7V7L7 14H-7L-14 7Z';
+      h += `<g class="nd" data-id="${id}" transform="translate(${P.x} ${P.y}) scale(${ns})" role="button"><circle class="hit" r="26"/><path class="shape" d="${shape}"/><text class="lbl" y="${big ? 33 : 29}">${N[id].l}</text></g>`;
+    });
+    h += '<g class="pkt-g"><rect class="pkt" x="-7" y="-7" width="14" height="14" transform="rotate(45)"/></g>';
+    svg.innerHTML = h;
+    const c = place(path[path.length - 1]); setPkt(c.x, c.y);
+    refresh();
+  }
+  function refresh() {
+    const cur = path[path.length - 1], vis = new Set(path);
+    $$('.nd', svg).forEach(g => {
+      const id = g.dataset.id, opt = !solved && !busy && !vis.has(id) && adj[cur][id] !== undefined;
+      g.classList.toggle('cur', id === cur); g.classList.toggle('vis', vis.has(id) && id !== cur); g.classList.toggle('opt', opt);
+      g.setAttribute('tabindex', opt ? '0' : '-1'); g.setAttribute('aria-disabled', String(!opt));
+      g.setAttribute('aria-label', opt ? `${N[id].l}, link delay ${adj[cur][id]} milliseconds. Select to route here.` : `${N[id].l}${id === cur ? ', packet is here' : ''}`);
+    });
+    const used = new Set(path.slice(1).map((v, i) => ek(path[i], v)));
+    const best = bestShown ? new Set(BEST.path.slice(1).map((v, i) => ek(BEST.path[i], v))) : new Set();
+    $$('.ed', svg).forEach(e => { e.classList.toggle('on', used.has(e.dataset.e)); e.classList.toggle('best', best.has(e.dataset.e)); });
+    nHops.textContent = path.length - 1; nMs.textContent = ms;
+    bUndo.disabled = busy || path.length < 2; bReset.disabled = busy || (path.length < 2 && !bestShown);
+  }
+  function glide(A, B, dur, cb) {
+    if (!dur) { setPkt(B.x, B.y); cb(); return; }
+    const t0 = performance.now();
+    const step = now => {
+      const k = clamp((now - t0) / dur, 0, 1), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      setPkt(A.x + (B.x - A.x) * e, A.y + (B.y - A.y) * e);
+      if (k < 1) requestAnimationFrame(step); else cb();
+    };
+    requestAnimationFrame(step);
+  }
+  function hop(id) {
+    const cur = path[path.length - 1];
+    if (busy || solved || path.includes(id) || adj[cur][id] === undefined) return;
+    busy = true; refresh(); Sound.key();
+    const w = adj[cur][id];
+    glide(place(cur), place(id), reduce ? 0 : 140 + w * 28, () => { path.push(id); ms += w; busy = false; afterHop(); });
+  }
+  function afterHop() {
+    const cur = path[path.length - 1];
+    if (cur === 'S') {
+      solved = true;
+      const diff = ms - BEST.ms;
+      if (diff === 0) { say(`SHORTEST PATH: ${ms} MS over ${path.length - 1} hops. Link-state routers run Dijkstra's algorithm to find exactly this route.`, true); Sound.grant(); }
+      else say(`DELIVERED in ${ms} MS. The shortest path takes ${BEST.ms} MS, so ${diff} MS faster. Press Reset to retry or Show best to see it.`, false);
+      chip(1, diff === 0 ? `Done // ${ms} ms, shortest path` : `Delivered // ${ms} ms`, true); markDone(1);
+    } else if (!Object.keys(adj[cur]).some(v => !path.includes(v))) {
+      say('DEAD END. Every neighbour is already on your path. Press Undo or Reset.');
+    } else say(`AT ${N[cur].l} // ${ms} MS SO FAR. Keep going until you reach SERVER.`);
+    refresh();
+  }
+  function undo() {
+    if (busy || path.length < 2) return;
+    const from = path.pop(), cur = path[path.length - 1];
+    ms -= adj[cur][from]; solved = false;
+    const c = place(cur); setPkt(c.x, c.y);
+    chip(1, 'Your turn // tap a glowing node', false);
+    say(cur === 'C' ? 'Start at CLIENT and tap a glowing node.' : `AT ${N[cur].l} // ${ms} MS SO FAR.`);
+    refresh();
+  }
+  function reset() {
+    if (busy) return;
+    path = ['C']; ms = 0; solved = false; bestShown = false;
+    const c = place('C'); setPkt(c.x, c.y);
+    chip(1, 'Your turn // tap a glowing node', false);
+    say('Start at CLIENT and tap a glowing node. The numbers on the links are delays in ms.');
+    refresh();
+  }
+  svg.addEventListener('click', e => { const g = e.target.closest('.nd'); if (g) hop(g.dataset.id); });
+  svg.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.nd')) { e.preventDefault(); hop(e.target.closest('.nd').dataset.id); }
+  });
+  bUndo.addEventListener('click', undo); bReset.addEventListener('click', reset);
+  bBest.addEventListener('click', () => { bestShown = true; refresh(); say(`BEST PATH: ${BEST.path.map(id => N[id].l).join(' > ')} = ${BEST.ms} MS.`, true); });
+  const layoutNet = () => {
+    const w = stage.clientWidth, pt = w / Math.max(1, stage.clientHeight) < 1.1, sm = w < 520;
+    if (w && (pt !== portrait || (pt && sm) !== small)) build(pt, sm);
+  };
+  new ResizeObserver(layoutNet).observe(stage);
+
+  /* ---------- stage 3: cipher wheel ---------- */
+  const wheel = $('.wheel', stage), slider = $('#shift'), cipherEl = $('.cph-c', stage), plainEl = $('.cph-d', stage);
+  const shiftEl = $('.cph-s', stage), sigN = $('.sig-n', stage), meter = $('.meter i', stage), cph = $('.cph', stage);
+  const win = $('.cph-win', stage), again = $('.cph-again', stage);
+  const ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', STEP = 360 / 26, PLAIN = 'TECHVERSE 26 ENTRY IS FREE';
+  const LETTERS = [...PLAIN].filter(c => ALPHA.includes(c)).length;
+  const mod = (n, m) => ((n % m) + m) % m;
+  const rot = (txt, k) => [...txt].map(c => ALPHA.includes(c) ? ALPHA[mod(ALPHA.indexOf(c) + k, 26)] : c).join('');
+  let K = 0, cipherText = '', d = 0, angle = 0, wSolved = false, spinning = 0;
+  const NS = 'http://www.w3.org/2000/svg';
+  let wh = '<g transform="translate(172 172)"><circle class="w-ring" r="162"/><circle class="w-ring" r="126"/><circle class="w-ring" r="88"/>';
+  for (let i = 0; i < 26; i++) wh += `<text class="w-out" transform="rotate(${(i * STEP).toFixed(3)}) translate(0 -144)">${ALPHA[i]}</text>`;
+  wh += '<g class="inner">';
+  for (let i = 0; i < 26; i++) {
+    wh += `<text class="w-in" transform="rotate(${(i * STEP).toFixed(3)}) translate(0 -107)">${ALPHA[i]}</text>`;
+    wh += `<line class="w-tick" transform="rotate(${((i + .5) * STEP).toFixed(3)})" y1="-126" y2="-90"/>`;
+  }
+  wh += '</g><text class="w-hubk" y="-26">SHIFT</text><text class="w-hub" y="12">00</text><path class="w-mark" d="M-9 -172H9L0 -158Z"/></g>';
+  wheel.innerHTML = wh;
+  const inner = $('.inner', wheel), hub = $('.w-hub', wheel);
+  const setAngle = a => { angle = a; inner.setAttribute('transform', `rotate(${a.toFixed(2)})`); };
+  function paintWheel() {
+    const dec = rot(cipherText, -d);
+    plainEl.textContent = dec; shiftEl.textContent = String(d).padStart(2, '0'); hub.textContent = String(d).padStart(2, '0');
+    let ok = 0; for (let i = 0; i < dec.length; i++) if (ALPHA.includes(dec[i]) && dec[i] === PLAIN[i]) ok++;
+    sigN.textContent = `${ok} / ${LETTERS}`;
+    meter.style.setProperty('--m', ok / LETTERS);
+    cph.classList.toggle('solved', dec === PLAIN);
+    slider.value = d;
+    if (dec === PLAIN && !wSolved) {
+      wSolved = true; win.hidden = false; chip(2, 'Done // message decrypted', true); markDone(2); Sound.grant();
+    }
+  }
+  function spin(to) {
+    cancelAnimationFrame(spinning);
+    if (reduce) { setAngle(to); return; }
+    const from = angle, t0 = performance.now(), dur = 160;
+    const step = now => { const k = clamp((now - t0) / dur, 0, 1); setAngle(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) spinning = requestAnimationFrame(step); };
+    spinning = requestAnimationFrame(step);
+  }
+  function scramble() {
+    let nk; do { nk = 1 + Math.floor(Math.random() * 25); } while (nk === K);
+    K = nk; cipherText = rot(PLAIN, K); cipherEl.textContent = cipherText;
+    d = 0; wSolved = false; win.hidden = true; slider.value = 0; spin(0);
+    chip(2, 'Your turn // turn the wheel', false);
+    paintWheel();
+  }
+  slider.addEventListener('input', () => { d = +slider.value; spin(d * STEP); paintWheel(); Sound.key(); });
+  again.addEventListener('click', scramble);
+  let drag = null;
+  const angOf = e => { const r = wheel.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; };
+  wheel.addEventListener('pointerdown', e => {
+    cancelAnimationFrame(spinning); wheel.setPointerCapture(e.pointerId); wheel.classList.add('grab');
+    drag = { last: angOf(e) };
+  });
+  wheel.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const a = angOf(e); let da = a - drag.last; if (da > 180) da -= 360; if (da < -180) da += 360;
+    drag.last = a; setAngle(angle + da);
+    const nd = mod(Math.round(angle / STEP), 26);
+    if (nd !== d) { d = nd; paintWheel(); Sound.key(); }
+  });
+  const endDrag = () => { if (!drag) return; drag = null; wheel.classList.remove('grab'); spin(Math.round(angle / STEP) * STEP); };
+  wheel.addEventListener('pointerup', endDrag); wheel.addEventListener('pointercancel', endDrag);
+
+  /* ---------- scroll driver, rail, init ---------- */
+  function update() {
+    queued = false;
+    manual = mqManual.matches; sec.classList.toggle('manual', manual);
+    if (manual) { p = [0, .5, 1][manualBeat]; lp = 1; }
+    else {
+      const r = track.getBoundingClientRect(), max = r.height - stick.offsetHeight;
+      p = max > 0 ? clamp((barTop - r.top) / max, 0, 1) : 0;
+      lp = clamp(p / BEAT_AT[1], 0, 1);
+    }
+    const b = manual ? manualBeat : p < BEAT_AT[1] ? 0 : p < BEAT_AT[2] ? 1 : 2;
+    if (b !== beat) show(b);
+    stick.style.setProperty('--p', p.toFixed(3));
+    revealPacket();
+    drawNow();
+  }
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue);
+  mqManual.addEventListener('change', queue);
+  new ResizeObserver(queue).observe(track);
+  rail.forEach((b, i) => b.addEventListener('click', () => {
+    if (manual) { manualBeat = i; queue(); return; }
+    const r = track.getBoundingClientRect(), max = r.height - stick.offsetHeight;
+    scrollTo({ top: scrollY + r.top - barTop + JUMP[i] * max, behavior: reduce ? 'auto' : 'smooth' });
+  }));
+  barTop = parseFloat(getComputedStyle(stick).top) || 57;
+  layoutNet();
+  scramble(); show(0); update();
+  document.fonts && document.fonts.ready.then(queue);
+})();
+
+/* =========================================================
+   SCHEDULE TRACE
+   ========================================================= */
+(function schedule() {
+  const trace = $('.trace'), list = $('.trace-list'), svg = $('.trace-svg');
+  list.innerHTML = CONFIG.schedule.map(d =>
+    `<li class="day"><span>${d.day}</span><h3>${d.date}</h3></li>` +
+    d.stops.map(([tag, name, body]) => `<li class="stop"><span class="stop-tag">${tag}</span><h4>${name}</h4><p>${body}</p></li>`).join('')
+  ).join('');
+  const base = $('.trace-base', svg), live = $('.trace-live', svg), head = $('.trace-head', svg), clip = $('#trace-clip rect');
+  const stops = $$('.stop', list), X = 13, J = 15;
+  let nodes = [], jogs = [], height = 0, progress = 0;
+  function layout() {
+    height = trace.offsetHeight;
+    nodes = stops.map(el => el.offsetTop + 26);
+    jogs = [];
+    let d = `M${X} 0`, last = 0;
+    nodes.forEach(y => {
+      const mid = (last + y) / 2;
+      if (y - last > 70) { d += ` L${X} ${mid - 24} L${X + J} ${mid - 9} L${X + J} ${mid + 9} L${X} ${mid + 24}`; jogs.push(mid); }
+      d += ` L${X} ${y}`; last = y;
+    });
+    d += ` L${X} ${height}`;
+    base.setAttribute('d', d); live.setAttribute('d', d);
+    set(progress);
+  }
+  const xAt = y => {
+    for (const m of jogs) { const k = Math.abs(y - m); if (k < 24) return X + J * clamp((24 - k) / 15, 0, 1); }
+    return X;
+  };
+  function set(p) {
+    progress = p;
+    const y = p * height;
+    clip.setAttribute('height', y);
+    head.setAttribute('x', xAt(y) - 4.5); head.setAttribute('y', Math.max(0, y - 4.5));
+    stops.forEach((el, i) => el.classList.toggle('lit', y >= nodes[i]));
+  }
+  new ResizeObserver(layout).observe(trace);
+  const measure = () => { const r = trace.getBoundingClientRect(); return clamp((window.innerHeight * .68 - r.top) / r.height, 0, 1); };
+  if (window.gsap && window.ScrollTrigger && !reduce) {
+    gsap.registerPlugin(ScrollTrigger);
+    const proxy = { p: 0 };
+    gsap.to(proxy, { p: 1, ease: 'none', onUpdate: () => set(proxy.p), scrollTrigger: { trigger: trace, start: 'top 68%', end: 'bottom 68%', scrub: .4 } });
+  } else {
+    window.addEventListener('scroll', () => set(measure()), { passive: true });
+  }
+})();
+
+/* =========================================================
+   PASS GENERATOR + REGISTER
+   ========================================================= */
+(function passGenerator() {
+  const canvas = $('.pass-canvas'), ctx = canvas.getContext('2d');
+  const open = $('.claim-open'), form = $('.claim-form'), dl = $('.download');
+  const nameEl = $('#f-name'), orgEl = $('#f-org');
+  let holder = { name: '', org: '', num: 8842 };
+
+  const font = (weight, size, family) => `${weight} ${size}px ${family === 'd' ? '"Saira Condensed", "Arial Narrow", Impact, sans-serif' : '"JetBrains Mono", monospace'}`;
+  function text(str, x, y, { size = 22, weight = 500, family = 'm', color = INK, max, align = 'left' } = {}) {
+    ctx.font = font(weight, size, family);
+    if (max) while (ctx.measureText(str).width > max && size > 18) ctx.font = font(weight, --size, family);
+    if (max) { let cut = str; while (ctx.measureText(cut).width > max && cut.length > 1) { cut = cut.slice(0, -1); } if (cut !== str) str = cut.slice(0, -1) + '…'; }
+    ctx.fillStyle = color; ctx.textAlign = align; ctx.fillText(str, x, y);
+  }
+  const line = (x1, y1, x2, y2, color = LINE) => { ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
+
+  function paint() {
+    const W = 1600, H = 720, stub = 1270, id = `#TV-${holder.num}-VIP`;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.setLineDash([]);
+    ctx.fillStyle = PANEL; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = rgba(PURPLE, .14); ctx.lineWidth = 1; ctx.beginPath();
+    for (let x = 0; x <= W; x += 40) { ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, H); }
+    for (let y = 0; y <= H; y += 40) { ctx.moveTo(0, y + .5); ctx.lineTo(W, y + .5); }
+    ctx.stroke();
+    ctx.strokeStyle = PURPLE; ctx.lineWidth = 3; ctx.strokeRect(22, 22, W - 44, H - 44);
+    ctx.fillStyle = MAGENTA; ctx.fillRect(22, 22, 150, 10); ctx.fillRect(22, 22, 10, 70);
+    ctx.fillStyle = ACCENT; ctx.fillRect(W - 172, H - 32, 150, 10); ctx.fillRect(W - 32, H - 92, 10, 70);
+
+    text('VIP DIGITAL PASS', 70, 98, { size: 28, weight: 700, color: ACCENT });
+    text(id, stub - 48, 98, { size: 28, weight: 700, align: 'right' });
+    let size = 150; ctx.font = font(800, size, 'd');
+    while (ctx.measureText('TECHVERSE ’26').width > stub - 130 && size > 40) ctx.font = font(800, --size, 'd');
+    const gr = ctx.createLinearGradient(0, 232 - size * .72, 0, 232); gr.addColorStop(.28, LIME); gr.addColorStop(1, GREEN);
+    ctx.textAlign = 'left'; ctx.fillStyle = gr; ctx.fillText('TECHVERSE', 66, 232);
+    const tw = ctx.measureText('TECHVERSE ').width; ctx.fillStyle = ACCENT; ctx.fillText('’26', 66 + tw, 232);
+    line(70, 266, stub - 48, 266);
+
+    text('HOLDER', 70, 314, { size: 20, color: DIM });
+    text((holder.name || 'Guest delegate').toUpperCase(), 70, 376, { size: 64, weight: 800, family: 'd', max: stub - 130 });
+    text('DEPARTMENT / COLLEGE', 70, 430, { size: 20, color: DIM });
+    text((holder.org || 'Your contingent').toUpperCase(), 70, 480, { size: 44, weight: 700, family: 'd', max: stub - 130 });
+    line(70, 522, stub - 48, 522);
+    text('DATES', 70, 566, { size: 18, color: DIM }); text('DEC 18–19, 2026', 70, 604, { size: 26, weight: 700 });
+    text('TIME', 340, 566, { size: 18, color: DIM }); text('10 AM TO 4 PM', 340, 604, { size: 26, weight: 700 });
+    text('VENUE', 640, 566, { size: 18, color: DIM }); text('1ST FLOOR FOYER, SATHAYE COLLEGE', 640, 604, { size: 26, weight: 700, max: stub - 48 - 640 });
+    text('DEPT. OF INFORMATION TECHNOLOGY + CSI STUDENT BRANCH // FREE REGISTRATION', 70, 666, { size: 19, color: LIME, max: stub - 130 });
+
+    ctx.setLineDash([10, 10]); line(stub, 22, stub, H - 22, PURPLE); ctx.setLineDash([]);
+    [22, H - 22].forEach(y => { ctx.save(); ctx.translate(stub, y); ctx.rotate(Math.PI / 4); ctx.fillStyle = '#030515'; ctx.fillRect(-18, -18, 36, 36); ctx.strokeStyle = PURPLE; ctx.strokeRect(-18, -18, 36, 36); ctx.restore(); });
+    const mid = (stub + W - 22) / 2;
+    text('INVITEE', mid, 98, { size: 28, weight: 700, align: 'center' });
+    ctx.fillStyle = INK;
+    bars(holder.num).forEach(([y, t]) => ctx.fillRect(mid - 90, 140 + y * 3.9, 180, t * 3.9));
+    text(id, mid, 590, { size: 22, weight: 700, align: 'center' });
+    text('INVITE, NOT A TICKET', mid, 650, { size: 17, color: DIM, align: 'center' });
+
+    if (holder.name) {
+      ctx.save(); ctx.translate(1060, 372); ctx.rotate(-.14);
+      ctx.strokeStyle = LIME; ctx.lineWidth = 6; ctx.strokeRect(-135, -52, 270, 104);
+      ctx.lineWidth = 2; ctx.strokeRect(-124, -41, 248, 82);
+      ctx.globalAlpha = .95; text('INVITED', 0, 17, { size: 56, weight: 800, family: 'd', color: LIME, align: 'center' });
+      ctx.restore();
+    }
+  }
+
+  const ready = () => document.fonts
+    ? Promise.all(['800 100px "Saira Condensed"', '700 30px "Saira Condensed"', '700 30px "JetBrains Mono"', '500 30px "JetBrains Mono"'].map(f => document.fonts.load(f))).catch(() => {})
+    : Promise.resolve();
+  ready().then(paint);
+  paint();
+
+  function openForm(focus) {
+    form.hidden = false; open.hidden = true; open.setAttribute('aria-expanded', 'true');
+    if (focus) nameEl.focus({ preventScroll: true });
+  }
+  open.addEventListener('click', () => openForm(true));
+  $$('.js-claim').forEach(a => a.addEventListener('click', () => openForm(finePointer)));
+
+  function stamp() {
+    const name = nameEl.value.trim(), org = orgEl.value.trim();
+    if (!name || !org) return false;
+    holder = { name, org, num: idNumber(`${name}|${org}`.toUpperCase()) };
+    $('.pass-name').textContent = name;
+    $('.pass-org').textContent = org;
+    $('.pass-id').textContent = `#TV-${holder.num}-VIP`;
+    drawBarcode(holder.num);
+    paint();
+    dl.disabled = false;
+    return true;
+  }
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!stamp()) { toast('Enter both your name and your department or college.'); return; }
+    canvas.classList.remove('stamped'); void canvas.offsetWidth; canvas.classList.add('stamped');
+    Sound.key();
+    toast('Pass stamped. You can download it now.');
+  });
+  dl.addEventListener('click', async () => {
+    if (!stamp()) { toast('Enter both your name and your department or college.'); return; }
+    await ready(); paint();
+    canvas.toBlob(blob => {
+      if (!blob) { toast('Could not create the image. Take a screenshot of the preview instead.'); return; }
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = `TECHVERSE26_Pass_TV-${holder.num}.png`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    }, 'image/png');
+  });
+
+  let toastTimer;
+  function toast(message) {
+    const el = $('.toast'); el.textContent = message; el.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
+  }
+  $$('.js-register').forEach(a => {
+    if (/^https:\/\//.test(CONFIG.registerUrl)) { a.href = CONFIG.registerUrl; a.target = '_blank'; a.rel = 'noopener'; }
+    else a.addEventListener('click', e => { e.preventDefault(); toast('The registration link is not published yet. Please check with the organising team.'); });
+  });
+})();
+
+/* =========================================================
+   MOTION CHOREOGRAPHY (GSAP)
+   ========================================================= */
+document.addEventListener('tv:unlock', () => {
+  fitTitle();
+  const settle = () => title.classList.add('settled');
+  if (!window.gsap || reduce) { settle(); return; }
+  window.ScrollTrigger && gsap.registerPlugin(ScrollTrigger);
+  const done = { clearProps: 'transform,opacity' };
+  gsap.timeline({ defaults: { ease: 'power4.out' }, delay: .35, onComplete: settle })
+    .from('.title .ch', { yPercent: 105, rotationX: -90, opacity: 0, duration: 1, stagger: .05, ...done }, 0)
+    .from('.hero-pre', { x: -30, opacity: 0, duration: .7, ...done }, .1)
+    .from('.hero .script', { x: -40, opacity: 0, duration: .7, ...done }, .25)
+    .from('.hero-copy > *', { y: 30, opacity: 0, duration: .7, stagger: .1, ...done }, .45)
+    .from('.pass-stage', { y: 80, rotationX: 38, opacity: 0, duration: 1.2, ...done }, .5)
+    .from('.band', { y: 40, opacity: 0, duration: .8, ...done }, .7);
+  if (window.ScrollTrigger) gsap.utils.toArray('.rise').forEach(el =>
+    gsap.from(el, { y: 56, opacity: 0, duration: .8, ease: 'power3.out', ...done, scrollTrigger: { trigger: el, start: 'top 92%', once: true } }));
+}, { once: true });
+
+$('.relock').addEventListener('click', () => location.reload());
+})();
+</script>
+</body>
+</html>
