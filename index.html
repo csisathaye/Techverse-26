@@ -791,7 +791,7 @@ h2{font:800 clamp(44px,7.4vw,104px)/.92 var(--display);text-transform:uppercase;
           <div class="cells" aria-hidden="true">
             <span class="cell cur"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span>
           </div>
-          <input class="code-input" type="text" maxlength="6" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="6-character access token">
+          <input class="code-input" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="6-character access token">
         </div>
         <button type="submit" class="btn auth">Authenticate</button>
         <div class="log" aria-live="polite"><p>&gt; AWAITING TOKEN_</p></div>
@@ -1249,7 +1249,7 @@ h2{font:800 clamp(44px,7.4vw,104px)/.92 var(--display);text-transform:uppercase;
   <div class="toast" role="status"></div>
 </div>
 
-<script src="./codes.js"></script>
+<script src="./codes.js?v=2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -1410,12 +1410,10 @@ tickClock(); setInterval(tickClock, 1000);
   /* ---------- True 3D WebGL VR Headset (Three.js) ---------- */
   let vrPulse = 0, vrRenderer = null;
   (function init3DVR() {
+    try {
     if (!vrCanvas || !window.THREE) return;
     const T = window.THREE;
-    let renderer;
-    try {
-      renderer = new T.WebGLRenderer({ canvas: vrCanvas, alpha: true, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
-    } catch (e) { return; }
+    let renderer = new T.WebGLRenderer({ canvas: vrCanvas, alpha: true, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
     vrRenderer = renderer;
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -1426,21 +1424,24 @@ tickClock(); setInterval(tickClock, 1000);
     const camera = new T.PerspectiveCamera(34, 1, 0.1, 100);
     camera.position.set(0, 0.48, 5.75);
 
-    /* Procedural studio reflection environment for glossy curved visor glass */
-    const pmrem = new T.PMREMGenerator(renderer);
-    const envScene = new T.Scene();
-    envScene.background = new T.Color(0x050918);
-    const softbox = (w, h, col, x, y, z, rx, ry) => {
-      const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: col, side: T.DoubleSide }));
-      m.position.set(x, y, z); m.rotation.set(rx, ry, 0); envScene.add(m);
-    };
-    softbox(12, 3.2, 0xd8f6ff, 0, 5.5, 4, Math.PI / 3, 0);
-    softbox(8, 2.2, 0x36d4f4, 6, 1.5, 4, 0, -Math.PI / 3);
-    softbox(7, 2.0, 0x5c85b8, -6, 2.5, 3, 0, Math.PI / 3);
-    softbox(10, 1.8, 0x1c3a54, 0, -5, 2, -Math.PI / 2, 0);
-    const envRT = pmrem.fromScene(envScene, 0.04);
-    scene.environment = envRT.texture;
-    pmrem.dispose();
+    /* Procedural studio reflection environment (wrapped safely for mobile GPUs) */
+    let envRT = null;
+    try {
+      const pmrem = new T.PMREMGenerator(renderer);
+      const envScene = new T.Scene();
+      envScene.background = new T.Color(0x050918);
+      const softbox = (w, h, col, x, y, z, rx, ry) => {
+        const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: col, side: T.DoubleSide }));
+        m.position.set(x, y, z); m.rotation.set(rx, ry, 0); envScene.add(m);
+      };
+      softbox(12, 3.2, 0xd8f6ff, 0, 5.5, 4, Math.PI / 3, 0);
+      softbox(8, 2.2, 0x36d4f4, 6, 1.5, 4, 0, -Math.PI / 3);
+      softbox(7, 2.0, 0x5c85b8, -6, 2.5, 3, 0, Math.PI / 3);
+      softbox(10, 1.8, 0x1c3a54, 0, -5, 2, -Math.PI / 2, 0);
+      envRT = pmrem.fromScene(envScene, 0.04);
+      scene.environment = envRT.texture;
+      pmrem.dispose();
+    } catch (e) { /* mobile GPU fallback: standard lights still render the 3D headset */ }
 
     /* Studio + reactive neon lights */
     scene.add(new T.AmbientLight(0x527494, 0.32));
@@ -1731,8 +1732,9 @@ tickClock(); setInterval(tickClock, 1000);
     render3D(16);
     if (!reduce) Loop.add(vrCanvas, render3D);
     document.addEventListener('tv:unlock', () => {
-      setTimeout(() => { envRT.dispose(); renderer.dispose(); }, 1300);
+      setTimeout(() => { envRT && envRT.dispose(); renderer && renderer.dispose(); }, 1300);
     }, { once: true });
+    } catch (e) { /* keep login gate 100% functional even if WebGL fails on a mobile browser */ }
   })();
 
   const log = (...lines) => { logEl.innerHTML = lines.map(l => `<p>${l}</p>`).join(''); };
@@ -1757,7 +1759,7 @@ tickClock(); setInterval(tickClock, 1000);
     }, 32);
   }
   function render() {
-    const v = input.value;
+    const v = cleanToken(input.value);
     cells.forEach((c, i) => {
       c.classList.toggle('filled', i < v.length);
       c.classList.toggle('cur', i === v.length);
@@ -1768,10 +1770,22 @@ tickClock(); setInterval(tickClock, 1000);
     });
     prev = v;
   }
-  input.addEventListener('input', () => {
+  const cleanToken = raw => String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+  input.addEventListener('input', e => {
     if (busy) { input.value = prev; return; }
-    input.value = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+    const cleaned = cleanToken(input.value);
+    if (!e.isComposing && input.value !== cleaned) input.value = cleaned;
     flash(); Sound.key(); render();
+    clearTimeout(autoTimer);
+    if (cleaned.length === 6) {
+      input.value = cleaned;
+      autoTimer = setTimeout(submit, 320);
+    }
+  });
+  input.addEventListener('compositionend', () => {
+    if (busy) return;
+    input.value = cleanToken(input.value);
+    render();
     clearTimeout(autoTimer);
     if (input.value.length === 6) autoTimer = setTimeout(submit, 320);
   });
@@ -1818,7 +1832,8 @@ tickClock(); setInterval(tickClock, 1000);
   async function submit() {
     clearTimeout(autoTimer);
     if (busy) return;
-    const v = input.value;
+    const v = cleanToken(input.value);
+    input.value = v;
     if (v.length < 6) { fail(`&gt; TOKEN INCOMPLETE: ${v.length}/6`); return; }
     busy = true;
     log('&gt; CHECKING ACCESS TOKEN...');
